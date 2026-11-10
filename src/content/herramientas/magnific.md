@@ -1,8 +1,8 @@
 ---
 title: 'Magnific: amplía tus fotos y se inventa lo que falta'
 draft: true
-description: 'Le das una foto pequeña o borrosa y la devuelve enorme y nítida. La trampa: no recupera detalle, lo inventa. Cuándo merece la pena y cuándo hay que desconfiar.'
-pubDate: 2026-10-29
+description: Le das una foto pequeña o borrosa y la devuelve enorme y nítida. La trampa es que no recupera detalle, lo inventa. Cuándo merece la pena y cuándo hay que desconfiar.
+pubDate: 2026-11-10
 url: https://www.magnific.com
 gratis: false
 etiqueta: Imagen IA
