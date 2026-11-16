@@ -1,7 +1,7 @@
 ---
 title: '370 novelas con IA y 21 seudónimos: el salvaje oeste de la edición'
-draft: true
-description: 'Una autora ha escrito 370 novelas con IA desde 2025 y vive muy bien de ello. Los grandes editores callan y la ley no protege lo que escribe una máquina.'
+draft: false
+description: Una autora ha escrito 370 novelas con IA desde 2025 y vive muy bien de ello. Los grandes editores callan y la ley no protege lo que escribe una máquina.
 pubDate: 2026-11-16
 fuente: The Guardian
 urlFuente: https://www.theguardian.com/books/ng-interactive/2026/nov/14/its-like-the-wild-west-how-ai-has-rocked-the-literary-world
@@ -18,7 +18,7 @@ Contrasta con lo que ya conté en [La policía anti-IA ya patrulla la literatura
 
 **Los grandes editores, calladitos**
 
-Setenta autores de renombre pidieron por carta a los cinco grandes (Penguin Random House, Hachette, HarperCollins, Simon & Schuster y Macmillan) que prometieran no publicar nunca "libros creados por una máquina". No lo prometieron. Una agente literaria se pregunta si es porque ven un futuro en el que esos libros se puedan monetizar. Es una conjetura suya, pero ahí queda. Tampoco ayuda que Anthropic pagara 1.500.000.000 de dólares para cerrar una demanda colectiva por el presunto uso de unas 500.000 obras sin permiso: los escritores no ven ni a la IA ni a las editoras de su parte.
+Setenta autores de renombre pidieron por carta a los cinco grandes (Penguin Random House, Hachette, HarperCollins, Simon & Schuster y Macmillan) que prometieran **no publicar nunca "libros creados por una máquina"**. No lo prometieron. Una agente literaria se pregunta si es porque ven un futuro en el que esos libros se puedan monetizar. Es una conjetura suya, pero ahí queda. Tampoco ayuda que Anthropic pagara 1.500.000.000 de dólares para cerrar una demanda colectiva por el presunto uso de unas 500.000 obras sin permiso: los escritores no ven ni a la IA ni a las editoras de su parte.
 
 Hay además un nudo legal con ironía incluida. En EE.UU. un libro debe tener **autoría humana** para estar protegido: el texto generado por una máquina es dominio público, y una editorial no puede tener derechos exclusivos sobre él. Sin ese amparo, el negocio se complica, y quizá ahí esté la cautela.
 
@@ -30,4 +30,4 @@ Las agentes ya recomiendan a sus autores no enviar PDF y guardar varios borrador
 
 Stephen Marche, que publicó en 2023 una novela corta escrita con tres IA, defiende la transparencia total: una "línea moral muy clara" entre lo que es IA y lo que no, como entre ficción y no ficción. En Francia ya existe un premio, el Prix Pascal de Littérature IA, para ficción hecha con IA. Y otro estudio de Stony Brook, también pendiente de revisión, halló que lectores expertos (estudiantes de máster de escritura creativa) preferían, a ciegas, los textos de IA ajustada con obras de grandes autores frente a los de sus compañeros.
 
-Los agentes que entrevista la autora prometen proteger lo humano: "no dejaremos que sea un gran problema". Con 370 novelas y 21 firmas en una sola cabeza, a ver quién se lo cree.
+Los agentes que entrevista la autora prometen proteger lo humano: "no dejaremos que sea un gran problema". Con 370 novelas y 21 firmas en una sola cabeza (y seis cerosa ver quién se lo cree.
