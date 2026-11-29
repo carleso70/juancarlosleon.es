@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de WordPress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano y claro, de profe que sabe; manual para practicar, no para leer de corrido.
+   IDEA: un plano de Jerez con sus puntos numerados, aplicado al panel de WordPress.
+   PICTURE: capturas reales del panel con zonas clicables y numeradas, arriba de cada módulo.
+   COLOUR and TYPE: vino de Jerez (dominante), albero (acento), cal blanca; Young Serif + Figtree.
+   LAYOUT: cabecera vino con módulos, explorador captura+ficha, actividad, quiz, práctica, siguiente. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#151012);--ink:light-dark(#1f1a1b,#f2ebe6);--soft:light-dark(#6a5f60,#b9aca8);
+--line:light-dark(#e7dfdb,#3a2e31);--card:light-dark(#faf6f3,#1e171a);
+--vino:#7a1f2b;--vino2:light-dark(#7a1f2b,#c2546a);--albero:#d9a030;--ok:light-dark(#2f7a3d,#7fcf8d);--ko:light-dark(#a8282f,#ff8a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:10px}h3{font-size:21px}
+a{color:var(--vino2)}code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.92em}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}.narrow{max-width:820px}
+.sub{color:var(--soft);margin:0 0 18px}
+header{background:var(--vino);color:#fff8f2}
+header .band{padding-bottom:28px}
+.kicker{font-weight:600;color:#f3cf86;margin:0 0 8px}
+header p.lead{max-width:64ch;margin:12px 0 0;color:#f6e7df}
+nav.mods{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav.mods a,nav.mods span{font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid #ffffff40;color:#f6e7df;text-decoration:none;min-height:34px;display:inline-flex;align-items:center}
+nav.mods a:hover{border-color:#f3cf86}
+nav.mods span{opacity:.55}
+nav.mods a.on{background:var(--albero);border-color:var(--albero);color:#2a1a08;font-weight:700}
+.bar{height:6px;background:#ffffff30;border-radius:9px;margin-top:18px;overflow:hidden;max-width:520px}
+.bar i{display:block;height:100%;width:0;background:var(--albero);transition:width .4s}
+.barlbl{font-size:14px;color:#f3cf86;margin-top:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button{font:600 15px Figtree,sans-serif;min-height:40px;padding:6px 16px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--vino);border-color:var(--vino);color:#fff}
+.explore{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.shot{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px #0000002a;border:1px solid var(--line)}
+.shot img{display:block;width:100%;height:auto}
+.zone{position:absolute;border:0;background:transparent;padding:0;cursor:pointer;border-radius:4px}
+.zone.on{outline:3px solid var(--albero);background:#d9a03026}
+.mk{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--vino);color:#fff;font:700 14px Figtree,sans-serif;cursor:pointer;z-index:50;display:grid;place-items:center;box-shadow:0 2px 6px #0006;padding:0}
+.mk.on{background:var(--albero);color:#2a1a08}
+.mk:focus-visible,.zone:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--albero);outline-offset:2px}
+.ficha{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;position:sticky;top:16px}
+.ficha .num{font:700 14px Figtree,sans-serif;color:var(--vino2)}
+.ficha h3{margin:4px 0 10px}
+.ficha p{margin:0 0 12px}
+.tip{border-left:3px solid var(--albero);padding:4px 0 4px 12px;color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips button{font:600 14px Figtree,sans-serif;min-height:36px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button.on{background:var(--vino);border-color:var(--vino);color:#fff}
+.hint{font-size:14px;color:var(--soft);margin-top:10px}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.video{aspect-ratio:16/9;border-radius:12px;background:var(--vino);color:#fff;display:grid;place-items:center;text-align:center;padding:20px;position:relative;overflow:hidden}
+.video>svg{position:absolute;inset:0;width:100%;height:100%;opacity:.18}
+.video div{position:relative}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:10px;background:var(--albero);color:#2a1a08;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+ul.pts{padding-left:20px;margin:10px 0}
+table.cmp{width:100%;border-collapse:collapse;margin-top:8px;background:var(--bg);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{background:var(--vino);color:#fff;font-weight:700}
+.cmp tbody th{font-weight:600;color:var(--soft);width:24%}.c2 tbody th{width:50%}
+.sort{display:grid;gap:10px;margin-top:14px}
+.it{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
+.it .tt{font-weight:600}
+.it .bb{display:flex;flex-wrap:wrap;gap:8px}
+.it .bb button{font:600 15px Figtree,sans-serif;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.it.ok{border-color:var(--ok)}.it.ko{border-color:var(--ko)}
+.it .why{flex-basis:100%;font-size:15px;color:var(--soft)}
+.it .why b.ok{color:var(--ok)}.it .why b.ko{color:var(--ko)}
+.q{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px;background:var(--bg)}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;font:16px Figtree,sans-serif;min-height:44px;padding:10px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opts button.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 12%,transparent)}
+.opts button:disabled{cursor:default;opacity:1}
+.fb{margin-top:10px;font-size:15px}
+.fb b.ok{color:var(--ok)}.fb b.ko{color:var(--ko)}
+.score{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.score strong{font:400 40px "Young Serif",serif;color:var(--vino2)}
+.tasks{list-style:none;padding:0;margin:14px 0}
+.tasks li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.tasks input{width:22px;height:22px;margin-top:3px;accent-color:var(--vino);flex:none}
+.tasks label{cursor:pointer}
+.tasks li.done label{color:var(--soft);text-decoration:line-through}
+footer{background:var(--vino);color:#f6e7df}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer small{color:#f3cf86}footer a{color:#fff}
+@media(max-width:900px){.explore,.two{grid-template-columns:minmax(0,1fr)}.ficha{position:static}}
+@media(max-width:600px){.mk{width:22px;height:22px;font-size:12px}body{font-size:16px}
+ .cmp thead{display:none}.cmp tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.cmp td,.cmp th{border:0;padding:4px 14px}.cmp td::before{content:attr(data-l)": ";font-weight:700;color:var(--vino2)}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="band"><div class="wrap">
+  <p class="kicker">Manual de WordPress · Proyecto «Descubre Jerez»</p>
+  <h1 id="htitle"></h1>
+  <p class="lead" id="hlead"></p>
+  <nav class="mods" id="mods" aria-label="Módulos del manual"></nav>
+  <div class="bar" aria-hidden="true"><i id="pbar"></i></div>
+  <div class="barlbl" id="plbl"></div>
+</div></div></header>
+<main id="main"></main>
+<footer><div class="band"><div class="wrap" id="foot"></div></div></footer>
+
+<script>
+{
+const ALL=['Escritorio','Entradas y páginas','Editor de bloques','Medios y categorías','Apariencia','Plugins y usuarios'];
+const M={
+1:{title:'Módulo 1. El escritorio de WordPress',
+ lead:'El escritorio es la pantalla principal del panel de administración. Al terminar este módulo sabrás entrar en él, reconocer sus zonas y encontrar cualquier sección sin perderte.',
+ intro:'Pulsa los números o las zonas de la captura. Para entrar en el panel de cualquier web WordPress, añade <code>/wp-admin</code> a su dirección.',
+ shots:[{label:'Escritorio',img:'img/escritorio.png',w:1900,h:905,alt:'Captura del escritorio de WordPress',zones:[
+  {t:'Barra superior',x:0,y:0,w:100,h:3.6,mx:60,my:1.8,d:'Está siempre visible, en el panel y también en la web mientras tienes la sesión iniciada. A la izquierda, el nombre del sitio, que te lleva a ver la web. A la derecha, tu usuario y la opción de cerrar sesión.',tip:'Si ves esta barra negra en tu web, es que has iniciado sesión. Los visitantes no la ven.'},
+  {t:'Botón «Añadir»',x:15.5,y:0,w:3.6,h:3.5,mx:20.8,my:1.8,d:'Atajo para crear contenido sin pasar por el menú: una entrada, un archivo de medios, una página o un usuario.',tip:'Es la forma más rápida de empezar a escribir.'},
+  {t:'Menú lateral',x:0,y:3.6,w:8.35,h:96.4,mx:4.2,my:72,d:'El mapa de todo el panel: Entradas, Medios, Páginas, Comentarios, Apariencia, Plugins, Usuarios, Herramientas y Ajustes. Al pasar el ratón por cada opción aparecen sus submenús.',tip:'«Cerrar menú» lo reduce a iconos para ganar espacio.'},
+  {t:'Ajustes',x:0,y:48.6,w:8.35,h:3.9,mx:7.3,my:50.5,d:'La configuración general: título del sitio, descripción corta, idioma, zona horaria y formato de fecha. Es lo primero que conviene revisar en un WordPress nuevo.',tip:'En la práctica de este módulo cambiarás aquí el título a «Descubre Jerez».'},
+  {t:'Área de trabajo',x:9.3,y:10.2,w:44.6,h:84.6,mx:20,my:97.2,d:'El centro de la pantalla cambia según la sección que elijas en el menú. En el escritorio muestra cajas de resumen: salud del sitio, De un vistazo, Actividad, Borrador rápido y noticias de WordPress.',tip:'Puedes arrastrar las cajas por su título para reordenarlas.'},
+  {t:'De un vistazo',x:9.5,y:33.1,w:21.7,h:16.9,mx:28,my:43.6,d:'Recuento rápido de entradas, páginas y comentarios publicados, y la versión de WordPress con el tema activo (aquí, Twenty Twenty-Five).',tip:'Cada número es un enlace directo a su listado.'},
+  {t:'Opciones de pantalla y Ayuda',x:84.8,y:3.6,w:14.2,h:3.8,mx:82.6,my:5.4,d:'«Opciones de pantalla» muestra u oculta cajas y columnas. «Ayuda» despliega explicaciones sobre la pantalla en la que estás.',tip:'Aparecen en casi todas las pantallas del panel, no solo en el escritorio.'},
+  {t:'Barra de Playground',x:38.5,y:94.6,w:23.5,h:5.4,mx:64,my:97.3,d:'No forma parte de WordPress: es la barra de WordPress Playground. Muestra la dirección interna de la página y si tus cambios se han guardado.',tip:'En una web real alojada en un servidor no aparece.'}]}],
+ video:true,
+ quiz:[
+  {p:'¿En qué zona del escritorio está el menú con Entradas, Páginas y Ajustes?',o:['En la barra superior','En la columna de la izquierda','En el área central','Dentro de «Opciones de pantalla»'],c:1,f:'El menú lateral es el mapa de todo el panel y siempre está visible.'},
+  {p:'Quieres crear la sección «Quiénes somos» de Descubre Jerez. ¿Dónde lo haces?',o:['Entradas','Medios','Páginas','Apariencia'],c:2,f:'Las páginas son para contenido fijo. Las entradas son artículos con fecha, como las noticias de un blog.'},
+  {p:'La caja «Borrador rápido» te estorba. ¿Cómo la quitas?',o:['Borrándola desde Plugins','Desmarcándola en «Opciones de pantalla»','No se puede quitar','Desde Ajustes → Generales'],c:1,f:'Opciones de pantalla muestra u oculta cajas en casi cualquier pantalla.'},
+  {p:'¿Qué añades a la dirección de una web para entrar en su panel?',o:['/panel','/wp-admin','/editar','/inicio'],c:1,f:'Por ejemplo: descubrejerez.es/wp-admin. Después inicias sesión con tu usuario.'},
+  {p:'¿Dónde cambias el título del sitio?',o:['Apariencia → Temas','Ajustes → Generales','Usuarios → Perfil','Herramientas'],c:1,f:'Ajustes → Generales guarda el título, la descripción corta y el idioma.'}],
+ tasks:['Abre WordPress Playground y entra en el panel añadiendo /wp-admin.','Si está en inglés, cambia el idioma: Settings → General → Site Language → Español.','En Ajustes → Generales, pon el título «Descubre Jerez» y la descripción «Rincones, vino y flamenco».','Oculta la caja «Eventos y noticias de WordPress» desde Opciones de pantalla.','Pulsa el nombre del sitio en la barra superior para ver tu web y vuelve al panel.'],
+ next:'Escribirás la primera entrada de «Descubre Jerez».'},
+2:{title:'Módulo 2. Entradas y páginas',
+ lead:'WordPress tiene dos tipos de contenido que todo el mundo confunde al principio. Aquí aprenderás a distinguirlos, a manejar sus listados y a escribir en el editor.',
+ intro:'Elige una pantalla y explórala. Las tres son del mismo sitio, «Descubre Jerez».',
+ shots:[
+  {label:'Listado de entradas',img:'img/m2-entradas.png',w:1919,h:743,alt:'Listado de entradas de WordPress',zones:[
+   {t:'Añadir entrada',x:14.5,y:6.9,w:5.9,h:4.3,mx:21.5,my:9,d:'Abre el editor con una entrada nueva en blanco.',tip:'También puedes crearla desde «Añadir» en la barra superior.'},
+   {t:'Filtros de estado',x:9.5,y:13.3,w:7.7,h:2.4,mx:18.3,my:14.4,d:'Separa las entradas según su estado: todas, publicadas, borradores, programadas o en la papelera. El número indica cuántas hay de cada.',tip:'Los borradores no los ve nadie hasta que los publicas.'},
+   {t:'Submenú de Entradas',x:0,y:17.5,w:8.35,h:14.8,mx:7.5,my:27,d:'Todas las entradas, Añadir entrada, Categorías y Etiquetas. Las categorías y etiquetas solo existen para las entradas.',tip:'Las trabajarás a fondo en el módulo 4.'},
+   {t:'Una entrada del listado',x:9.5,y:28.9,w:89.5,h:7.2,mx:40,my:31.5,d:'Al pasar el ratón por el título aparecen las acciones: Editar, Edición rápida, Papelera y Ver.',tip:'«Edición rápida» cambia título, fecha o categoría sin abrir el editor.'},
+   {t:'Categorías',x:53.7,y:24.2,w:14.5,h:27,mx:63,my:38.8,d:'Cada entrada pertenece al menos a una categoría. Si no eliges ninguna, WordPress la mete en la categoría por defecto, aquí «Uncategorized» (Sin categoría).',tip:'Las páginas no tienen esta columna. Es una de las grandes diferencias.'},
+   {t:'Fecha y estado',x:86.5,y:24.2,w:12.5,h:27,mx:93,my:26.4,d:'Las entradas se ordenan por fecha, de la más nueva a la más antigua. Por eso funcionan como un blog o una sección de noticias.',tip:'Puedes programar una entrada para que se publique sola en una fecha futura.'},
+   {t:'Buscar entradas',x:83.1,y:13,w:15.9,h:4.3,mx:81.5,my:15.2,d:'Busca por palabras en el título y el contenido. Muy útil cuando el blog tiene cientos de entradas.',tip:'Combínalo con los filtros de fecha y categoría.'}]},
+  {label:'Listado de páginas',img:'img/m2-paginas.png',w:1919,h:745,alt:'Listado de páginas de WordPress',zones:[
+   {t:'Añadir página',x:14,y:6.4,w:5.7,h:4.3,mx:21,my:8.6,d:'Crea una página nueva, como «Contacto» o «Aviso legal».',tip:'El editor es el mismo que el de las entradas.'},
+   {t:'Papelera',x:20.8,y:13,w:3.5,h:2.1,mx:26.5,my:14,d:'Lo que borras va primero a la papelera, donde se guarda 30 días. Desde aquí puedes restaurarlo o borrarlo para siempre.',tip:'Borrar no es definitivo hasta que vacías la papelera.'},
+   {t:'Submenú de Páginas',x:0,y:26.8,w:8.35,h:6.4,mx:7.8,my:28.2,d:'Solo dos opciones: Todas las páginas y Añadir página. Sin categorías ni etiquetas.',tip:'Compáralo con el submenú de Entradas, que tiene cuatro.'},
+   {t:'Columnas del listado',x:9.5,y:23.5,w:89.5,h:5,mx:45,my:25.9,d:'Título, autor, comentarios y fecha. No hay categorías ni etiquetas: las páginas se organizan en jerarquía (página madre e hijas) y se colocan en el menú de la web.',tip:'Por ejemplo, «Bodegas» puede ser la página madre de «Visitas guiadas».'}]},
+  {label:'Editor',img:'img/m2-editor.png',w:1919,h:902,alt:'Editor de bloques de WordPress con la entrada Bienvenido a Jerez',zones:[
+   {t:'Insertar bloque (+)',x:2.5,y:5.3,w:1.7,h:3.5,mx:3.3,my:11.5,d:'Abre la biblioteca de bloques: párrafo, título, imagen, lista, cita, galería, botones… Todo el contenido se construye con bloques.',tip:'Atajo: escribe / en una línea vacía y el nombre del bloque.'},
+   {t:'Título',x:25.8,y:17.2,w:21.6,h:7.2,mx:49.5,my:20.8,d:'El título de la entrada o página. Aparece en la web, en el listado y en la pestaña del navegador.',tip:'Un buen título es corto y dice de qué trata el texto.'},
+   {t:'Zona de contenido',x:25.8,y:26.6,w:33.9,h:5,mx:61.5,my:28.6,d:'Aquí escribes. Cada párrafo es un bloque independiente que puedes mover, duplicar o convertir en otro tipo.',tip:'Pulsa Intro al final de un párrafo para crear el siguiente bloque.'},
+   {t:'Barra lateral: Entrada / Bloque',x:85.5,y:10.8,w:13.8,h:86.6,mx:95,my:13.3,d:'La pestaña «Entrada» tiene los ajustes generales: estado, fecha, categorías, etiquetas e imagen destacada. La pestaña «Bloque» cambia el estilo del bloque seleccionado: color, tamaño de letra, fondo…',tip:'Si no la ves, pulsa el icono del panel junto a «Guardar».'},
+   {t:'Guardar / Publicar',x:93.7,y:5.3,w:3.9,h:3.5,mx:95.6,my:9.8,d:'En una entrada nueva pone «Publicar»; en una ya publicada, «Guardar». Los cambios no se ven en la web hasta que pulsas aquí.',tip:'Para no publicar todavía, usa «Guardar borrador».'},
+   {t:'Ruta del bloque',x:0,y:97.5,w:8.4,h:2.5,mx:10,my:98.8,d:'Indica dónde estás: aquí, en un bloque «Párrafo» dentro de la «Entrada». Es útil cuando hay bloques dentro de otros.',tip:'Pulsa en cada nombre para seleccionar ese nivel.'}]}],
+ compare:{h:'¿Entrada o página?',sub:'La regla rápida: si tiene fecha y caduca, es una entrada. Si es fija y va en el menú, es una página.',head:['','Entradas','Páginas'],rows:[
+  ['Para qué','Noticias, artículos, crónicas','Inicio, Quiénes somos, Contacto, Aviso legal'],
+  ['Fecha','Sí, y se ordenan por ella','No importa'],
+  ['Organización','Categorías y etiquetas','Jerarquía: página madre e hijas'],
+  ['Dónde aparecen','En el blog, en orden cronológico','En el menú de la web'],
+  ['Ejemplo en Jerez','«Crónica de la Feria 2027»','«Cómo llegar a Jerez»']]},
+ sort:{h:'Actividad: clasifica estos contenidos',opts:[['e','Entrada'],['p','Página']],items:[
+  {t:'Feria del Caballo 2027: horarios y casetas',a:'e',w:'Es una noticia con fecha: dentro de un año estará desfasada.'},
+  {t:'Contacto',a:'p',w:'Contenido fijo que siempre está en el menú.'},
+  {t:'Nueva ruta de tabancos este otoño',a:'e',w:'Es actualidad: tiene fecha y encaja en una categoría como «Rutas».'},
+  {t:'Aviso legal',a:'p',w:'Texto legal fijo, sin fecha ni categoría.'},
+  {t:'Crónica de la Fiesta de la Bulería',a:'e',w:'Una crónica es un artículo del blog, ligado a un momento.'},
+  {t:'Cómo llegar a Jerez',a:'p',w:'Información permanente que el visitante busca en el menú.'},
+  {t:'Entrevista a un bodeguero',a:'e',w:'Artículo con autor y fecha, ideal para el blog.'},
+  {t:'Quiénes somos',a:'p',w:'Presenta el proyecto y no caduca.'}]},
+ quiz:[
+  {p:'¿Qué tienen las entradas que no tienen las páginas?',o:['Título','Categorías y etiquetas','Editor de bloques','Botón de publicar'],c:1,f:'Las categorías y etiquetas son exclusivas de las entradas. Las páginas se organizan en jerarquía.'},
+  {p:'En el editor, ¿cómo añades un bloque nuevo?',o:['Desde Ajustes → Escritura','Con el botón + o tecleando /','Desde el listado de entradas','No se pueden añadir bloques'],c:1,f:'El + de arriba a la izquierda abre todos los bloques; / es el atajo rápido.'},
+  {p:'Has cambiado el texto de una entrada ya publicada. ¿Cuándo se verá en la web?',o:['Al momento, mientras escribes','Cuando pulses «Guardar»','Al día siguiente','Cuando cierres la sesión'],c:1,f:'Hasta que no guardas, los cambios solo existen en el editor.'},
+  {p:'Has borrado la página «Contacto» por error. ¿Qué haces?',o:['Crearla de nuevo desde cero','Ir a Páginas → Papelera y restaurarla','No se puede recuperar','Restaurar desde Ajustes'],c:1,f:'Lo borrado pasa 30 días en la papelera antes de eliminarse.'},
+  {p:'¿Para qué sirve la pestaña «Bloque» de la barra lateral del editor?',o:['Para publicar la entrada','Para cambiar el estilo del bloque seleccionado','Para elegir la categoría','Para bloquear la entrada'],c:1,f:'«Bloque» cambia el bloque seleccionado; «Entrada» guarda los ajustes de toda la publicación.'}],
+ tasks:['Crea la entrada «Ruta por las bodegas de Jerez» con dos párrafos y publícala.','Añade un bloque «Encabezado» dentro de esa entrada usando el + o tecleando /.','Abre la página «Quiénes somos» y escribe una frase presentando el proyecto.','Pulsa «Ver la entrada» en la barra superior para comprobar cómo queda en la web.','Envía una entrada a la papelera y recupérala desde el filtro «Papelera».'],
+ next:'Aprenderás a sacar partido al editor de bloques: imágenes, listas, citas y más.'},
+3:{title:'Módulo 3. El editor de bloques',
+ lead:'Todo lo que escribes en WordPress se construye con bloques: un párrafo, un encabezado, una lista o una imagen. Aprenderás a añadirlos, moverlos, darles estilo y rematar la entrada antes de publicarla.',
+ intro:'Explora la entrada «Ruta por los tabancos de Jerez» y la biblioteca de bloques.',
+ shots:[
+  {label:'Entrada con bloques',img:'img/m3-editor.png',w:1915,h:908,alt:'Editor de WordPress con la entrada Ruta por los tabancos de Jerez',zones:[
+   {t:'Bloque Encabezado',x:27.9,y:29.5,w:19.6,h:4.1,mx:49.5,my:31.5,d:'Un subtítulo dentro del texto. Divide la entrada en partes y ayuda a leerla de un vistazo.',tip:'Usa H2 para las secciones principales y H3 para las de dentro. Google también lo tiene en cuenta.'},
+   {t:'Bloque Párrafo',x:27.9,y:35,w:30.3,h:15.4,mx:60.2,my:42,d:'El bloque básico de texto. Al hacer clic aparece encima su barra de herramientas: negrita, cursiva, enlace, alineación y las flechas para moverlo.',tip:'Para añadir un enlace, selecciona las palabras y pulsa Ctrl+K.'},
+   {t:'Bloque Lista',x:28.5,y:52.3,w:25.3,h:10.5,mx:55.5,my:53.7,d:'Puntos o números para enumerar cosas. Cada Intro crea un elemento nuevo; con Tab lo sangras para hacer sublistas.',tip:'Escribe «- » al principio de un párrafo vacío y se convierte en lista.'},
+   {t:'Bloque Imagen',x:27.9,y:65,w:30.3,h:32,mx:60.2,my:70,d:'Una foto subida desde tu ordenador, desde la biblioteca de medios o desde una dirección web. Puedes añadirle pie de foto y texto alternativo.',tip:'El texto alternativo describe la imagen a quien no puede verla. Es obligatorio para una web accesible.'},
+   {t:'Pestaña «Entrada»',x:87.1,y:14.3,w:12.9,h:56,mx:97,my:26,d:'Los ajustes de toda la publicación: estado, fecha, autor, plantilla, comentarios y la opción de moverla a la papelera.',tip:'Cambia a «Bloque» para ver los ajustes del bloque que tengas seleccionado.'},
+   {t:'Imagen destacada',x:87.7,y:19.8,w:11.6,h:3.9,mx:86.6,my:21.7,d:'La imagen que representa la entrada en el blog, en los listados y en muchas plantillas. No es lo mismo que una imagen dentro del texto.',tip:'Sin imagen destacada, el blog queda mucho más soso.'},
+   {t:'Slug',x:87.7,y:45.2,w:8.9,h:2.4,mx:97,my:46.4,d:'La última parte de la dirección de la entrada. Aquí pone «hello-world» porque esta entrada era la de ejemplo de WordPress: la dirección no cambia sola al cambiar el título.',tip:'Un buen slug es corto y descriptivo: ruta-tabancos-jerez.'},
+   {t:'Categorías y Etiquetas',x:87.1,y:71,w:12.9,h:10.5,mx:94.5,my:76,d:'Despliégalas para asignar la entrada a una categoría y añadirle etiquetas.',tip:'Las verás a fondo en el módulo 4.'},
+   {t:'Vista de lista',x:7.8,y:4.6,w:1.5,h:3.1,mx:9.2,my:12,d:'Muestra todos los bloques de la entrada en orden, como un índice. Sirve para seleccionar un bloque difícil de pinchar o para reordenarlos arrastrando.',tip:'Muy útil cuando la entrada es larga.'},
+   {t:'Deshacer y rehacer',x:4.2,y:4.6,w:3.1,h:3.1,mx:5.7,my:12,d:'Deshace el último cambio o lo vuelve a aplicar.',tip:'Atajos: Ctrl+Z para deshacer y Ctrl+Mayús+Z para rehacer.'}]},
+  {label:'Biblioteca de bloques',img:'img/m3-bloques.png',w:1915,h:911,alt:'Biblioteca de bloques de WordPress abierta',zones:[
+   {t:'Bloques, Patrones y Medios',x:0,y:11,w:17.8,h:5,mx:14.2,my:13.4,d:'Tres pestañas: bloques sueltos, patrones (combinaciones de bloques ya diseñadas, como una cabecera o una galería con texto) y tus archivos de medios.',tip:'Los patrones ahorran mucho tiempo de maquetación.'},
+   {t:'Buscar bloque',x:0.8,y:17.8,w:15.8,h:4.4,mx:13,my:20,d:'Escribe el nombre del bloque que buscas: «imagen», «botón», «tabla»…',tip:'Más rápido que buscarlo en las categorías.'},
+   {t:'Bloques de texto',x:0,y:24,w:17.5,h:46,mx:10,my:25.1,d:'Párrafo, Encabezado, Lista, Cita, Código, Detalles, Tabla, Poesía… Todo lo que sirve para escribir.',tip:'«Detalles» crea un desplegable: ideal para preguntas frecuentes.'},
+   {t:'Bloques de medios',x:0,y:72.5,w:17.5,h:24,mx:10,my:73.7,d:'Imagen, Galería, Audio, Vídeo, Archivo, Fondo y Medios y texto.',tip:'«Medios y texto» pone una foto al lado de un párrafo sin complicaciones.'},
+   {t:'Cerrar la biblioteca',x:2.5,y:5.3,w:1.7,h:3.5,mx:3.3,my:10,d:'El + azul se convierte en una ✕ mientras la biblioteca está abierta. Púlsala para cerrarla.',tip:'Al hacer clic en un bloque de la biblioteca, se añade donde está el cursor.'},
+   {t:'Encabezado',x:6.8,y:29.6,w:3.9,h:7.1,mx:11.5,my:30.5,d:'Cada bloque tiene su icono. Haz clic para insertarlo o arrástralo al punto exacto de la entrada.',tip:'Pasa el ratón por encima para ver una vista previa del bloque.'}]}],
+ compare:{h:'Chuleta de bloques',sub:'Los seis bloques que más usarás, con un ejemplo de «Descubre Jerez».',head:['Bloque','Para qué','Ejemplo'],rows:[
+  ['Párrafo','Texto normal','La explicación de qué es un tabanco'],
+  ['Encabezado','Dividir el texto en secciones','«Tres tabancos para empezar»'],
+  ['Lista','Enumerar cosas','Los tres tabancos de la ruta'],
+  ['Imagen','Una foto','El interior de un tabanco'],
+  ['Galería','Varias fotos juntas','Doce fotos de la Feria del Caballo'],
+  ['Cita','Destacar las palabras de alguien','Lo que te contó el tabanquero']]},
+ sort:{h:'Actividad: ¿qué bloque usarías?',opts:[['pa','Párrafo'],['en','Encabezado'],['li','Lista'],['im','Imagen'],['ga','Galería'],['ci','Cita']],items:[
+  {t:'Las cinco cosas que hay que llevar a la Feria',a:'li',w:'Son elementos que se enumeran.'},
+  {t:'Doce fotos del alumbrado de la Feria',a:'ga',w:'Varias fotos juntas van mejor en una galería que en doce bloques de imagen.'},
+  {t:'El título «Dónde comer» en mitad del artículo',a:'en',w:'Separa una sección del texto.'},
+  {t:'Lo que te dijo un bodeguero en la entrevista',a:'ci',w:'Destaca las palabras de otra persona.'},
+  {t:'La explicación de cómo se cría el fino',a:'pa',w:'Es texto corrido.'},
+  {t:'Una foto de la Catedral de Jerez',a:'im',w:'Una sola foto, con su pie y su texto alternativo.'}]},
+ quiz:[
+  {p:'¿Cómo cambias de sitio un bloque?',o:['Borrándolo y escribiéndolo de nuevo','Con las flechas de su barra de herramientas o arrastrándolo','Desde Ajustes → Escritura','No se puede'],c:1,f:'También puedes reordenarlos arrastrando en la Vista de lista.'},
+  {p:'¿Para qué sirve la Vista de lista?',o:['Para ver el listado de entradas','Para ver todos los bloques en orden y seleccionarlos o moverlos','Para crear una lista con puntos','Para ver la web publicada'],c:1,f:'Es el índice de bloques de la entrada que estás editando.'},
+  {p:'Acabas de borrar un párrafo sin querer. ¿Qué es lo más rápido?',o:['Ctrl+Z (deshacer)','Ir a la papelera','Volver a escribirlo','Cerrar sin guardar y perder todo'],c:0,f:'Deshacer recupera el último cambio al instante.'},
+  {p:'¿Qué es la imagen destacada?',o:['La imagen más grande del texto','La imagen que representa la entrada en el blog y en los listados','El logo de la web','Una imagen con borde de color'],c:1,f:'Se pone en la pestaña «Entrada» de la barra lateral, no en el texto.'},
+  {p:'El título de la entrada es «Ruta por los tabancos de Jerez», pero su dirección termina en hello-world. ¿Qué cambias?',o:['El título','El slug','La categoría','La imagen destacada'],c:1,f:'El slug es la parte final de la dirección y no cambia solo al cambiar el título.'}],
+ tasks:['En «Ruta por los tabancos de Jerez», cambia el slug «hello-world» por «ruta-tabancos-jerez» (pestaña Entrada → Slug).','Añade un bloque Cita con una frase sobre el tabanco y su autor.','Mueve la imagen para que quede justo debajo del encabezado.','Selecciona la imagen y escribe su texto alternativo en la pestaña Bloque.','Establece la imagen destacada de la entrada.','Guarda y comprueba el resultado con «Ver la entrada».'],
+ next:'Subirás fotos a la biblioteca de medios y ordenarás el blog con categorías y etiquetas.'},
+4:{title:'Módulo 4. Medios y categorías',
+ lead:'Una web bien ordenada es una web fácil de usar. Aprenderás a gestionar fotos y archivos en la biblioteca de medios y a organizar el blog con categorías y etiquetas.',
+ intro:'Dos pantallas clave: la biblioteca de medios y la gestión de categorías.',
+ shots:[
+  {label:'Biblioteca de medios',img:'img/m4-medios.png',w:1909,h:908,alt:'Biblioteca de medios de WordPress con cuatro fotos',zones:[
+   {t:'Añadir medios',x:21.1,y:5.6,w:5.8,h:3.5,mx:28.6,my:7.4,d:'Sube fotos, PDF, audio o vídeo desde tu ordenador. También puedes arrastrar los archivos directamente a esta pantalla.',tip:'Antes de subir una foto, redúcela: una imagen de 5 MB hace lenta la web, y con 200–300 KB suele bastar.'},
+   {t:'Vista de cuadrícula o lista',x:10.6,y:13.8,w:3,h:3,mx:12.1,my:17.8,d:'Cambia entre miniaturas y una tabla con nombre, autor, entrada en la que se usa y fecha.',tip:'La vista de lista te dice en qué entrada está cada foto.'},
+   {t:'Filtros',x:14.7,y:13.4,w:15.4,h:3.5,mx:22.4,my:17.8,d:'Muestra solo un tipo de archivo (imágenes, audio, vídeo, documentos) o los subidos en un mes concreto.',tip:'Muy útil cuando la biblioteca tiene cientos de archivos.'},
+   {t:'Selección en lotes',x:31.1,y:13.4,w:6.9,h:3.5,mx:39.6,my:15.1,d:'Permite marcar varios archivos a la vez para borrarlos de golpe.',tip:'Cuidado: los medios no pasan por la papelera. Lo que borras aquí desaparece para siempre.'},
+   {t:'Archivos subidos',x:10,y:22.4,w:31.9,h:15.4,mx:43.5,my:30,d:'Haz clic en una miniatura para abrir su ficha. Ahí editas el texto alternativo, el título, la leyenda y la descripción, y copias su dirección web.',tip:'Con «Editar imagen» puedes recortarla o girarla sin salir de WordPress.'},
+   {t:'Nombre del archivo',x:10,y:33,w:7.4,h:4.8,mx:13.7,my:40.5,d:'El error más típico: archivos llamados «Captura de pantalla 2026-11-28 100037» o «image». Ese nombre no le dice nada a quien busca en la biblioteca, ni tampoco a Google.',tip:'Renombra el archivo antes de subirlo: catedral-jerez.jpg, viñedos-jerez.jpg.'},
+   {t:'Buscar medios',x:79.1,y:13.4,w:19.6,h:3.5,mx:77.5,my:15.1,d:'Busca por nombre, título o texto alternativo. Otra razón para nombrar bien los archivos.',tip:'Si todo se llama «Captura de pantalla», el buscador no sirve de nada.'},
+   {t:'Submenú de Medios',x:0,y:18.5,w:8.4,h:5.3,mx:6.5,my:19.6,d:'Dos opciones: Biblioteca, que muestra todo lo subido, y Añadir medios.',tip:'Las imágenes que subes desde el editor también acaban aquí.'}]},
+  {label:'Categorías',img:'img/m4-categorias.png',w:1917,h:904,alt:'Pantalla de categorías de WordPress',zones:[
+   {t:'Formulario «Añadir categoría»',x:9.4,y:16.6,w:29.6,h:64.2,mx:40.3,my:25,d:'Rellena el formulario de la izquierda y pulsa «Añadir categoría». Solo el nombre es obligatorio.',tip:'También puedes crear categorías desde el propio editor, en la pestaña Entrada.'},
+   {t:'Nombre',x:9.4,y:20.5,w:29.6,h:6.6,mx:30,my:21.2,d:'Cómo se verá la categoría en la web: «Rutas», «Fiestas», «Monumentos».',tip:'Mejor pocas categorías y amplias: entre 4 y 8 bastan para un blog.'},
+   {t:'Slug',x:9.4,y:31.2,w:29.6,h:11,mx:30,my:31.9,d:'La versión del nombre para la dirección web: minúsculas, sin tildes ni espacios. Si lo dejas vacío, WordPress lo crea solo.',tip:'Fíjate en el listado: «Personajes célebres» se ha convertido en personajes-celebres.'},
+   {t:'Categoría superior',x:9.4,y:43.8,w:29.2,h:11.5,mx:25,my:44.9,d:'Las categorías pueden tener jerarquía: «Fiestas» puede ser la madre de «Feria del Caballo» y de «Navidad».',tip:'Las etiquetas no tienen jerarquía. Es su gran diferencia.'},
+   {t:'Listado de categorías',x:41.1,y:20.1,w:57.9,h:40.7,mx:72,my:33.7,d:'Las categorías creadas, con su descripción y su slug. Pasa el ratón por una para editarla o borrarla.',tip:'«Edición rápida» cambia el nombre y el slug sin salir de la lista.'},
+   {t:'Cantidad',x:94.9,y:20.1,w:4.1,h:33.5,mx:92,my:45.5,d:'Cuántas entradas hay en cada categoría. Aquí las tres entradas siguen en «Uncategorized»: falta asignarlas.',tip:'Lo arreglarás en la práctica de este módulo.'},
+   {t:'Si borras una categoría',x:41.1,y:68,w:57.9,h:4.6,mx:40,my:69.7,d:'Sus entradas no se pierden: pasan a la categoría por defecto. Y la categoría por defecto no se puede borrar.',tip:'Lo que sí puedes hacer es renombrar «Uncategorized» como «General».'},
+   {t:'Categorías y Etiquetas en el menú',x:0,y:20.8,w:8.25,h:5.5,mx:6.5,my:22,d:'Están dentro de Entradas, porque solo las entradas tienen categorías y etiquetas.',tip:'Las páginas no las usan.'}]}],
+ compare:{h:'Categorías y etiquetas',sub:'Las categorías son el índice del blog y las etiquetas, sus palabras clave.',head:['','Categorías','Etiquetas'],rows:[
+  ['Qué son','Los grandes temas del blog','Detalles concretos de cada entrada'],
+  ['Por entrada','Normalmente una','Varias'],
+  ['Jerarquía','Sí: madre e hijas','No'],
+  ['Obligatorias','Sí: sin elegir, va a la de por defecto','No'],
+  ['Ejemplo en Jerez','Rutas','tabancos, fino, Barrio de Santiago']]},
+ sort:{h:'Actividad: ¿categoría o etiqueta?',opts:[['c','Categoría'],['t','Etiqueta']],items:[
+  {t:'Fiestas',a:'c',w:'Un gran tema que agrupa muchas entradas.'},
+  {t:'oloroso',a:'t',w:'Un detalle concreto que sale solo en algunas entradas.'},
+  {t:'Rutas',a:'c',w:'Una sección principal del blog.'},
+  {t:'Barrio de Santiago',a:'t',w:'Un lugar concreto que puede aparecer en rutas, fiestas o monumentos.'},
+  {t:'Gastronomía',a:'c',w:'Un tema amplio con muchas entradas posibles.'},
+  {t:'tabancos',a:'t',w:'Una palabra clave que conecta entradas de distintas categorías.'}]},
+ quiz:[
+  {p:'Borras una foto desde la biblioteca de medios. ¿Qué ocurre?',o:['Va a la papelera 30 días','Se borra para siempre','Se queda oculta','Solo se borra de la entrada'],c:1,f:'A diferencia de entradas y páginas, los medios no pasan por la papelera.'},
+  {p:'¿Qué nombre de archivo es mejor para una foto de la Catedral?',o:['IMG_4821.jpg','Captura de pantalla 2026-11-28.png','catedral-jerez.jpg','FOTO FINAL definitiva.jpg'],c:2,f:'Corto, descriptivo, en minúsculas y con guiones.'},
+  {p:'¿Para qué sirve el texto alternativo de una imagen?',o:['Para ponerle un marco','Para describirla a quien no puede verla','Para cambiar su tamaño','Para protegerla de copias'],c:1,f:'Lo leen los lectores de pantalla y lo usan los buscadores. Es clave para la accesibilidad.'},
+  {p:'Borras la categoría «Rutas». ¿Qué pasa con sus entradas?',o:['Se borran también','Pasan a la categoría por defecto','Pasan a ser páginas','Se quedan sin publicar'],c:1,f:'Las entradas nunca se pierden al borrar una categoría.'},
+  {p:'¿Qué tienen las categorías que no tienen las etiquetas?',o:['Nombre','Slug','Jerarquía (madre e hijas)','Un listado propio'],c:2,f:'Las etiquetas son planas: no hay etiquetas dentro de otras.'}],
+ tasks:['En Medios, abre la foto de la Catedral y rellena su texto alternativo y su título.','Sube una foto nueva con un nombre descriptivo, por ejemplo feria-caballo-jerez.jpg.','Renombra la categoría «Uncategorized» como «General» (y su slug como «general»).','Crea la categoría «Feria del Caballo» con «Fiestas» como categoría superior.','Desde el listado de entradas, usa «Edición rápida» para poner cada entrada en su categoría.','Añade las etiquetas «tabancos» y «fino» a la ruta de los tabancos.'],
+ next:'Cambiarás el aspecto de la web: tema, colores, logo y menú de navegación.'},
+5:{title:'Módulo 5. Apariencia: temas y diseño',
+ lead:'El tema decide cómo se ve tu web. Aprenderás qué es un tema, a cambiar colores y tipografías desde el Editor del sitio y a montar el menú de navegación.',
+ intro:'Twenty Twenty-Five es un «tema de bloques»: el diseño se cambia desde Apariencia → Editor, con los mismos bloques que ya conoces.',
+ shots:[
+  {label:'Tema activo',img:'img/m5-temas.png',w:1910,h:881,alt:'Ficha del tema Twenty Twenty-Five en WordPress',zones:[
+   {t:'Submenú de Apariencia',x:0,y:40.3,w:10.2,h:11.9,mx:7.5,my:50,d:'Temas, para elegir el diseño; Editor, para personalizarlo; y Fuentes, para gestionar las tipografías disponibles.',tip:'Con temas antiguos («clásicos») aquí verías Personalizar, Menús y Widgets en lugar de Editor.'},
+   {t:'Vista previa del tema',x:13.5,y:6.25,w:45.4,h:73.9,mx:60,my:40,d:'Así se ve el tema con su contenido de demostración. Tu web tendrá este diseño, pero con tu contenido.',tip:'En Apariencia → Temas → Añadir tema puedes probar miles de temas gratuitos antes de activarlos.'},
+   {t:'Tema activo',x:60.9,y:6.25,w:22,h:9.7,mx:68,my:8,d:'El tema que usa ahora la web y su versión. Solo puede haber un tema activo a la vez.',tip:'Al cambiar de tema, tus entradas, páginas y medios no se pierden: solo cambia el aspecto.'},
+   {t:'Actualizaciones automáticas',x:60.9,y:25,w:14.5,h:2.5,mx:77.5,my:26.2,d:'Hace que el tema se actualice solo cuando salga una versión nueva.',tip:'Mantener temas y plugins al día es la primera medida de seguridad de una web.'},
+   {t:'Etiquetas del tema',x:60.9,y:61.4,w:32.8,h:14.2,mx:94.8,my:58.5,d:'Lo que permite el tema: logotipo personalizado, editor del sitio, variaciones de estilos, listo para accesibilidad…',tip:'«Listo para accesibilidad» es un buen criterio para elegir tema en un proyecto educativo.'},
+   {t:'Personalizar',x:49.2,y:84.1,w:6.1,h:4.5,mx:47.4,my:86.3,d:'En un tema de bloques, este botón abre el Editor del sitio, el mismo que en Apariencia → Editor.',tip:'Es solo otro camino para llegar al mismo sitio.'},
+   {t:'Fuentes',x:55.8,y:84.1,w:4.6,h:4.5,mx:62,my:86.3,d:'Abre la biblioteca de tipografías: puedes instalar fuentes de Google Fonts o subir las tuyas.',tip:'Con dos tipografías (una para títulos y otra para texto) es suficiente.'}]},
+  {label:'Editor del sitio',img:'img/m5-editor.png',w:1877,h:832,alt:'Editor del sitio de WordPress con la web Descubre Jerez',zones:[
+   {t:'Identidad',x:1.9,y:28.2,w:16.2,h:4.2,mx:16,my:29.9,d:'El nombre de la web, su descripción, el logotipo y el icono que aparece en la pestaña del navegador.',tip:'El título «Descubre Jerez» que pusiste en Ajustes se ve ya en la cabecera.'},
+   {t:'Estilos',x:1.9,y:34.3,w:16.2,h:4.2,mx:16,my:36.2,d:'Colores, tipografías, fondos y espaciados de toda la web desde un mismo sitio. Un cambio aquí afecta a todas las páginas.',tip:'Lo verás en la pestaña siguiente.'},
+   {t:'Páginas',x:1.9,y:40.3,w:16.2,h:4.2,mx:12,my:42.2,d:'Tus páginas, para editarlas viendo cómo encajan en el diseño completo, con cabecera y pie.',tip:'Son las mismas páginas del módulo 2.'},
+   {t:'Navegación',x:1.9,y:46.3,w:16.2,h:4.2,mx:12,my:48.2,d:'El menú de la web: qué enlaces aparecen arriba y en qué orden.',tip:'Ahora mismo muestra los enlaces de ejemplo de Playground. En la práctica pondrás los tuyos.'},
+   {t:'Patrones',x:1.9,y:52.3,w:16.2,h:4.2,mx:12,my:54.2,d:'Bloques de diseño reutilizables y las partes de plantilla, como la cabecera y el pie de página.',tip:'Si editas la cabecera, cambia en todas las páginas a la vez.'},
+   {t:'Plantillas',x:1.9,y:58.3,w:16.2,h:4.2,mx:12,my:60.2,d:'El esqueleto de cada tipo de página: la portada, el blog, una entrada individual, una página, la página de error 404…',tip:'Ojo: aquí cambias la estructura de muchas páginas a la vez. Prueba con calma.'},
+   {t:'Vista previa de la web',x:19.8,y:7,w:80.2,h:93,mx:24,my:48,d:'Tu web tal como la verán los visitantes. Haz clic en ella para editarla directamente.',tip:'La imagen vacía es la imagen destacada de una entrada que aún no la tiene.'},
+   {t:'Menú de la web',x:70.6,y:10.2,w:26.7,h:4.2,mx:68.5,my:12.3,d:'El menú tal como se ve ahora: «Hello from WordPress Playground!» y «Sample Page», enlaces de ejemplo que hay que cambiar.',tip:'Una web con enlaces de ejemplo en el menú parece abandonada.'},
+   {t:'Guardado',x:1.9,y:97,w:7,h:3,mx:10,my:96,d:'Indica si hay cambios sin guardar. Cuando cambias algo, aquí aparece el botón «Guardar».',tip:'Los cambios del Editor del sitio afectan a la web publicada en cuanto guardas.'}]},
+  {label:'Estilos',img:'img/m5-estilos.png',w:1877,h:820,alt:'Panel de estilos del Editor del sitio de WordPress',zones:[
+   {t:'Panel de Estilos',x:20,y:6.8,w:25.3,h:93.2,mx:32,my:11.7,d:'Todos los ajustes de diseño globales en un solo panel.',tip:'Si algo sale mal, el menú ⋮ tiene la opción de restablecer los estilos del tema.'},
+   {t:'Vista previa del estilo',x:21.8,y:21,w:20.6,h:29,mx:43.5,my:30,d:'Un resumen de la tipografía y los colores principales que usa ahora la web.',tip:'Cambia en cuanto eliges otra variación.'},
+   {t:'Ver estilos',x:21.8,y:53,w:20.3,h:4.9,mx:33,my:55.5,d:'Las variaciones de estilo del tema: combinaciones de colores y tipografías listas para aplicar con un clic.',tip:'Es la forma más rápida de cambiar el aspecto sin romper nada.'},
+   {t:'Tipografía',x:22.6,y:62.4,w:7.2,h:3.7,mx:35,my:64.2,d:'La fuente y el tamaño del texto, de los encabezados, de los enlaces y de los botones.',tip:'Para leer en pantalla, el texto debe tener al menos 16 px.'},
+   {t:'Colores',x:22.6,y:68.7,w:7.2,h:3.9,mx:35,my:70.6,d:'La paleta de la web: fondo, texto, enlaces, botones y encabezados.',tip:'Comprueba que el texto contrasta bien con el fondo. Es un requisito de accesibilidad.'},
+   {t:'Fondo, Sombras y Estructura',x:22.6,y:75,w:7.2,h:16.5,mx:35,my:80,d:'Imagen o color de fondo de la web, sombras de los elementos y anchura del contenido y márgenes.',tip:'Estructura define cuánto ocupa el texto en pantallas grandes.'},
+   {t:'Vista previa',x:46.3,y:6.8,w:53.7,h:93.2,mx:49,my:36.6,d:'Cada cambio de estilo se ve aquí al momento, antes de guardarlo.',tip:'Prueba sin miedo: nada se publica hasta que pulsas «Guardar».'},
+   {t:'Libro de estilos',x:39.2,y:9.8,w:1.6,h:3.7,mx:39.9,my:16.5,d:'El ojo abre el libro de estilos: una muestra de cómo se ven todos los bloques con el estilo actual.',tip:'Útil para revisar de un vistazo que todo combina.'}]}],
+ compare:{h:'¿Dónde se cambia cada cosa?',sub:'Una chuleta para no perderse en Apariencia.',head:['Quiero cambiar…','Dónde se hace'],rows:[
+  ['El tema completo','Apariencia → Temas'],
+  ['Nombre, logo e icono de la web','Apariencia → Editor → Identidad'],
+  ['Colores y tipografías de toda la web','Apariencia → Editor → Estilos'],
+  ['El menú de arriba','Apariencia → Editor → Navegación'],
+  ['La cabecera o el pie de página','Apariencia → Editor → Patrones'],
+  ['La estructura del blog o de las entradas','Apariencia → Editor → Plantillas'],
+  ['Las tipografías disponibles','Apariencia → Fuentes']]},
+ sort:{h:'Actividad: ¿dónde lo cambiarías?',opts:[['es','Estilos'],['na','Navegación'],['pa','Patrones'],['te','Temas']],items:[
+  {t:'Que todos los títulos usen otra tipografía',a:'es',w:'La tipografía global se cambia en Estilos.'},
+  {t:'Quitar «Sample Page» del menú y poner «Quiénes somos»',a:'na',w:'Navegación controla los enlaces del menú.'},
+  {t:'Cambiar todo el diseño de la web por otro distinto',a:'te',w:'Eso es cambiar de tema.'},
+  {t:'Usar el color vino de Jerez en los enlaces',a:'es',w:'La paleta de colores está en Estilos → Colores.'},
+  {t:'Poner la dirección de contacto en el pie de página',a:'pa',w:'El pie es una parte de plantilla: se edita desde Patrones.'},
+  {t:'Añadir un enlace a la categoría «Rutas» en el menú',a:'na',w:'Cualquier enlace del menú se añade en Navegación.'}]},
+ quiz:[
+  {p:'¿Qué es un tema de WordPress?',o:['Un plugin de seguridad','El diseño completo de la web: estructura, colores y tipografías','Una categoría de entradas','El tema del que trata el blog'],c:1,f:'El tema es el aspecto; el contenido es tuyo y se mantiene aunque cambies de tema.'},
+  {p:'Si cambias de tema, ¿qué pasa con tus entradas y páginas?',o:['Se borran','Se quedan; solo cambia el aspecto','Pasan a borrador','Hay que copiarlas a mano'],c:1,f:'El contenido está separado del diseño. Es una de las grandes ventajas de WordPress.'},
+  {p:'Con Twenty Twenty-Five, ¿dónde cambias los colores de toda la web?',o:['Ajustes → Generales','Apariencia → Editor → Estilos','En cada entrada, uno por uno','Plugins'],c:1,f:'En los temas de bloques, el diseño global se cambia en Estilos.'},
+  {p:'El menú muestra «Sample Page». ¿Dónde lo arreglas?',o:['Páginas → Todas las páginas','Apariencia → Editor → Navegación','Ajustes → Lectura','Herramientas'],c:1,f:'Navegación decide qué enlaces salen en el menú.'},
+  {p:'¿Qué son las variaciones de estilo («Ver estilos»)?',o:['Temas distintos que hay que instalar','Combinaciones de colores y tipografías que trae el tema, listas para aplicar','Plantillas de entradas','Copias de seguridad del diseño'],c:1,f:'Cambian el aspecto con un clic sin cambiar de tema.'}],
+ tasks:['En Apariencia → Editor → Estilos → Ver estilos, prueba dos o tres variaciones y quédate con una.','En Estilos → Colores, cambia el color de los enlaces a un tono vino (por ejemplo #7a1f2b).','En Estilos → Tipografía, cambia la fuente de los encabezados.','En Navegación, quita «Hello from WordPress Playground!» y «Sample Page» y añade «Quiénes somos» y «Contacto».','Guarda y visita la web para ver el resultado.'],
+ next:'Ampliarás WordPress con plugins y decidirás quién puede entrar en el panel y qué puede hacer.'},
+6:{title:'Módulo 6. Plugins y usuarios',
+ lead:'Los plugins añaden funciones a WordPress y los usuarios deciden quién trabaja en la web y qué puede hacer. Son dos herramientas potentes que, mal usadas, causan la mayoría de los problemas de seguridad.',
+ intro:'Tres pantallas: los plugins instalados, el buscador de plugins y el alta de un usuario nuevo.',
+ shots:[
+  {label:'Plugins instalados',img:'img/m6-plugins.png',w:1917,h:833,alt:'Listado de plugins instalados en WordPress',zones:[
+   {t:'Añadir plugin',x:17.2,y:7.7,w:6.9,h:4.8,mx:25.5,my:10.1,d:'Abre el buscador del directorio oficial de WordPress, con decenas de miles de plugins gratuitos.',tip:'Instala solo lo que vayas a usar. Cada plugin es código más que mantener.'},
+   {t:'Filtros',x:12,y:15,w:24.5,h:2.4,mx:38,my:16.2,d:'Separa los plugins activos, los inactivos y los que tienen o no actualizaciones automáticas.',tip:'Un plugin inactivo que no usas es mejor borrarlo.'},
+   {t:'Nombre y acciones',x:14.9,y:33.6,w:5.7,h:5.8,mx:23.5,my:35,d:'Debajo del nombre aparecen las acciones: Activar o Desactivar, y Borrar.',tip:'Desactivar lo apaga pero lo deja instalado. Borrar lo elimina del todo.'},
+   {t:'Descripción y versión',x:26.4,y:33.6,w:53.4,h:9.9,mx:60,my:42.3,d:'Qué hace el plugin, su versión y su autor. «Hello Dolly» viene de serie con WordPress y solo muestra frases de una canción: no sirve para nada práctico.',tip:'«Ver detalles» muestra valoraciones, compatibilidad y registro de cambios.'},
+   {t:'Actualizaciones automáticas',x:85.1,y:34.2,w:9.8,h:5.4,mx:96.5,my:36.8,d:'Activa que el plugin se actualice solo cuando salga una versión nueva.',tip:'Los plugins sin actualizar son la principal puerta de entrada de ataques a webs WordPress.'},
+   {t:'Acciones en lote',x:11.9,y:21,w:17.8,h:4.8,mx:31.5,my:23.4,d:'Marca varios plugins y actívalos, desactívalos, actualízalos o bórralos a la vez.',tip:'Muy útil para actualizar todo de golpe.'},
+   {t:'Buscar plugins instalados',x:70.7,y:14.4,w:28.2,h:4.8,mx:69,my:16.8,d:'Busca entre los plugins que ya tienes, no en el directorio.',tip:'Para buscar plugins nuevos, usa «Añadir plugin».'},
+   {t:'Submenú de Plugins',x:0,y:47.4,w:10.4,h:8,mx:9.2,my:49,d:'Plugins instalados y Añadir plugin.',tip:'Solo los administradores ven este menú.'}]},
+  {label:'Añadir plugin',img:'img/m6-anadir.png',w:1916,h:865,alt:'Buscador de plugins de WordPress',zones:[
+   {t:'Subir plugin',x:22,y:8.1,w:6.4,h:4.6,mx:30,my:10.4,d:'Instala un plugin desde un archivo .zip, por ejemplo uno de pago que has comprado.',tip:'Nunca subas plugins de pago descargados gratis de webs desconocidas: suelen llevar código malicioso.'},
+   {t:'Pestañas',x:12.5,y:21.4,w:23,h:5.8,mx:37,my:23.4,d:'Destacados, populares, recomendados y tus favoritos del directorio de WordPress.',tip:'«Populares» es un buen punto de partida para encontrar plugins fiables.'},
+   {t:'Buscar plugins',x:64.7,y:21.2,w:32.6,h:4.9,mx:62.5,my:23.6,d:'Busca por palabra clave, autor o etiqueta: «formulario de contacto», «copia de seguridad», «SEO»…',tip:'Compara siempre dos o tres opciones antes de instalar.'},
+   {t:'Ficha del plugin',x:12,y:30.3,w:42.3,h:42.5,mx:53,my:47.4,d:'Nombre, descripción, autor y los datos para decidir si es de fiar.',tip:'Lee la parte de abajo de la ficha antes que la descripción.'},
+   {t:'Instalar ahora',x:46.1,y:33.1,w:6.9,h:4.5,mx:55.3,my:35.3,d:'Descarga e instala el plugin. Después el botón cambia a «Activar»: hasta que no lo activas, no hace nada.',tip:'Instalar y activar son dos pasos distintos.'},
+   {t:'Valoraciones e instalaciones',x:12.9,y:61.3,w:10,h:9.2,mx:24,my:63,d:'Las estrellas y el número de webs que lo usan. Este tiene 0 valoraciones y menos de 10 instalaciones: es nuevo y no está probado.',tip:'Para una web real, mejor plugins con miles de instalaciones y buenas valoraciones.'},
+   {t:'Actualización y compatibilidad',x:36.8,y:61.3,w:16.5,h:6.9,mx:35,my:66.5,d:'Cuándo se actualizó por última vez y si funciona con tu versión de WordPress.',tip:'Un plugin sin actualizar en más de un año es una mala señal.'},
+   {t:'Más detalles',x:48.4,y:39.3,w:4.6,h:2.5,mx:46.5,my:40.6,d:'Abre la ficha completa: descripción, capturas, preguntas frecuentes, opiniones y registro de cambios.',tip:'Las opiniones negativas recientes dicen mucho.'}]},
+  {label:'Añadir usuario',img:'img/m6-usuario.png',w:1902,h:860,alt:'Formulario para añadir un usuario en WordPress con el desplegable de perfiles abierto',zones:[
+   {t:'Nombre de usuario',x:19.9,y:9,w:17.3,h:4.3,mx:38.5,my:11.1,d:'El nombre para iniciar sesión. Es obligatorio y no se puede cambiar después.',tip:'Evita «admin»: es lo primero que prueban los atacantes.'},
+   {t:'Correo electrónico',x:19.9,y:17.2,w:17.3,h:4.3,mx:38.5,my:19.3,d:'Obligatorio. Sirve para recuperar la contraseña y recibir avisos.',tip:'Cada usuario necesita un correo distinto.'},
+   {t:'Contraseña',x:19.9,y:55.3,w:22.5,h:13,mx:44,my:61.8,d:'WordPress genera una contraseña segura. El indicador de abajo dice si es fuerte o débil.',tip:'No la cambies por una fácil de recordar. Mejor usar un gestor de contraseñas.'},
+   {t:'Enviar aviso al usuario',x:19.8,y:72.7,w:25,h:2.4,mx:46.5,my:73.9,d:'Envía al nuevo usuario un correo con el enlace para entrar y elegir su contraseña.',tip:'En Playground los correos no se envían de verdad.'},
+   {t:'Perfil (rol)',x:19.9,y:78.4,w:8.3,h:21.6,mx:29.5,my:88,d:'Lo que podrá hacer el usuario: Suscriptor, Colaborador, Autor, Editor o Administrador. Lo tienes explicado en la tabla de abajo.',tip:'Da siempre el perfil más bajo que le permita hacer su trabajo.'},
+   {t:'Añadir usuario',x:9,y:86.7,w:5.9,h:4.3,mx:16.3,my:88.9,d:'Crea la cuenta con los datos del formulario.',tip:'Puedes cambiar el perfil más tarde desde Usuarios → Todos los usuarios.'},
+   {t:'Submenú de Usuarios',x:0,y:37.6,w:7.9,h:9,mx:7,my:39,d:'Todos los usuarios, Añadir usuario y Perfil, que es tu propia cuenta.',tip:'En Perfil puedes cambiar tu nombre visible y tu contraseña.'},
+   {t:'Idioma',x:19.9,y:47.7,w:8.7,h:4.4,mx:30,my:49.9,d:'Cada usuario puede ver el panel en su idioma, aunque la web esté en otro.',tip:'Útil si colabora alguien de fuera.'}]}],
+ compare:{h:'Los cinco perfiles de usuario',sub:'Regla de oro: da a cada persona el perfil más bajo que le permita hacer su trabajo.',head:['Perfil','Qué puede hacer','Ejemplo en «Descubre Jerez»'],rows:[
+  ['Administrador','Todo: instalar plugins, cambiar el tema, gestionar usuarios','Tú, como responsable de la web'],
+  ['Editor','Publicar y editar todas las entradas y páginas, también las de otros','Quien coordina el blog'],
+  ['Autor','Publicar y editar sus propias entradas y subir imágenes','Un colaborador fijo que escribe rutas'],
+  ['Colaborador','Escribir sus entradas, pero no publicarlas: alguien debe revisarlas','Un alumno en prácticas'],
+  ['Suscriptor','Solo leer y gestionar su propio perfil','Un lector registrado']]},
+ sort:{h:'Actividad: ¿instalarías este plugin?',sub:'Decide como lo haría el administrador de una web real.',opts:[['si','Lo instalaría'],['no','No lo instalaría']],items:[
+  {t:'Formularios de contacto: más de 5 millones de instalaciones, actualizado hace 2 semanas',a:'si',w:'Muy usado y mantenido al día: es de fiar.'},
+  {t:'Galería de fotos: 0 valoraciones, menos de 10 instalaciones y sin actualizar desde hace 3 años',a:'no',w:'Nadie lo usa y está abandonado.'},
+  {t:'Un plugin de pago que una web desconocida ofrece gratis para descargar',a:'no',w:'Los plugins piratas suelen llevar código malicioso.'},
+  {t:'Copias de seguridad: compatible con tu versión y con miles de valoraciones de 5 estrellas',a:'si',w:'Bien valorado y compatible. Además, las copias de seguridad son imprescindibles.'},
+  {t:'Un tercer plugin de caché, cuando ya tienes dos instalados',a:'no',w:'Dos plugins que hacen lo mismo pueden chocar y romper la web.'},
+  {t:'Un plugin que no es compatible con tu versión de WordPress',a:'no',w:'Si no está probado con tu versión, puede dar errores.'}]},
+ quiz:[
+  {p:'¿Qué es un plugin?',o:['Un tema de colores','Una extensión que añade funciones a WordPress','Un tipo de usuario','Una copia de seguridad'],c:1,f:'Formularios, tiendas online, SEO, copias de seguridad… casi todo se añade con plugins.'},
+  {p:'Un alumno en prácticas va a escribir entradas, pero quieres revisarlas antes de publicarlas. ¿Qué perfil le das?',o:['Administrador','Editor','Colaborador','Suscriptor'],c:2,f:'El colaborador escribe, pero no puede publicar: sus entradas quedan pendientes de revisión.'},
+  {p:'¿Qué diferencia hay entre desactivar y borrar un plugin?',o:['Ninguna','Desactivar lo apaga pero lo deja instalado; borrar lo elimina','Borrar lo apaga; desactivar lo elimina','Desactivar borra también tus entradas'],c:1,f:'Si no vas a volver a usarlo, mejor borrarlo.'},
+  {p:'¿Cuál es la señal más clara de que un plugin no es fiable?',o:['Que sea gratuito','Que lleve años sin actualizarse y no sea compatible con tu versión','Que tenga muchas instalaciones','Que esté en inglés'],c:1,f:'Un plugin abandonado puede tener fallos de seguridad que nadie va a corregir.'},
+  {p:'¿Por qué no conviene dar a todo el mundo el perfil Administrador?',o:['Porque es de pago','Porque podrían instalar plugins, cambiar el tema o borrar usuarios','Porque solo puede haber uno','Porque no pueden escribir entradas'],c:1,f:'Cuantos menos administradores, menos riesgos.'}],
+ tasks:['Borra el plugin «Hello Dolly»: no lo necesitas.','En Añadir plugin, busca «formulario de contacto» y compara instalaciones, valoraciones y última actualización de tres resultados.','Instala y activa el que mejor puntúe y activa sus actualizaciones automáticas.','Crea un usuario con perfil Autor para un colaborador ficticio, por ejemplo «rutas.jerez».','Crea otro con perfil Colaborador y anota qué diferencia hay entre los dos.'],
+ next:''}
+};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+let cur,shotI,seen,ans,sorted,done;
+function zid(s,z){return s+'-'+z}
+function view(){
+  const h=location.hash.match(/^#modulo-(\d)$/);cur=h&&M[h[1]]?+h[1]:1;
+  const m=M[cur];shotI=0;seen=new Set();ans={};sorted={};done=new Set(store.get('wp-m'+cur+'-tasks',[]));
+  $('htitle').textContent=m.title;$('hlead').textContent=m.lead;document.title='WordPress: '+ALL[cur-1].toLowerCase();
+  $('mods').innerHTML=ALL.map((n,i)=>M[i+1]?`<a href="#modulo-${i+1}" class="${i+1===cur?'on':''}">${i+1} · ${n}</a>`:`<span title="Próximamente">${i+1} · ${n}</span>`).join('');
+  let html=`<section class="band"><div class="wrap"><h2>Explora el panel</h2><p class="sub">${m.intro}</p>
+   ${m.shots.length>1?`<div class="tabs" id="tabs">${m.shots.map((s,i)=>`<button type="button" data-tab="${i}">${s.label}</button>`).join('')}</div>`:''}
+   <div class="explore"><div class="shot" id="shot"></div><aside class="ficha" aria-live="polite"><div class="num" id="fnum"></div><h3 id="ftit"></h3><p id="ftxt"></p><p class="tip" id="ftip"></p><div class="chips" id="chips"></div><p class="hint" id="seen"></p></aside></div></div></section>`;
+  if(m.video)html+=`<section class="band alt"><div class="wrap two"><div><h2>Vídeo interactivo</h2><p>Cuatro minutos recorriendo el escritorio. El vídeo se detiene para hacerte preguntas: no podrás avanzar sin responderlas.</p><ul class="pts"><li>Cómo entrar en el panel</li><li>Las cuatro zonas del escritorio</li><li>Para qué sirve cada opción del menú</li><li>Dónde se cambia el título del sitio</li></ul><a class="btn" href="https://edpuzzle.com">Ver el vídeo en EdPuzzle</a></div>
+   <div class="video" role="img" aria-label="Vídeo del módulo 1"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="7" fill="#fff"/><rect y="7" width="16" height="83" fill="#fff"/><rect x="22" y="14" width="40" height="22" rx="2" fill="#fff"/><rect x="22" y="40" width="40" height="18" rx="2" fill="#fff"/><rect x="68" y="14" width="40" height="30" rx="2" fill="#fff"/><rect x="68" y="48" width="40" height="36" rx="2" fill="#fff"/></svg><div><svg viewBox="0 0 64 64" width="72" height="72"><circle cx="32" cy="32" r="30" fill="#d9a030"/><path d="M26 20v24l19-12z" fill="#2a1a08"/></svg><p style="margin:8px 0 0;font-weight:600">4 min · 4 preguntas</p></div></div></div></section>`;
+  if(m.compare||m.sort)html+=`<section class="band alt"><div class="wrap narrow">${m.compare?`<h2>${m.compare.h}</h2><p class="sub">${m.compare.sub}</p>
+   <table class="cmp${m.compare.head.length===2?' c2':''}"><thead><tr>${m.compare.head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${m.compare.rows.map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map((c,j)=>`<td data-l="${m.compare.head[j+1]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}
+   ${m.sort?`<h3 style="margin-top:32px">${m.sort.h}</h3>${m.sort.sub?`<p class="sub">${m.sort.sub}</p>`:''}<div class="sort" id="sort"></div><p class="hint" id="smsg2"></p>`:''}</div></section>`;
+  html+=`<section class="band"><div class="wrap narrow"><h2>Comprueba lo que sabes</h2><p class="sub">${m.quiz.length} preguntas. Verás la respuesta correcta al momento.</p><div id="quiz"></div>
+   <div class="score"><strong id="score"></strong><span id="smsg"></span><button class="btn ghost" id="reset" type="button">Repetir</button></div></div></section>
+   <section class="band alt"><div class="wrap narrow"><h2>Ahora tú: práctica en WordPress Playground</h2><p>Playground es un WordPress completo que funciona en el navegador: no hay que instalar nada ni crear cuenta. Ábrelo en otra pestaña y marca cada tarea al terminarla.</p><a class="btn" href="https://playground.wordpress.net/">Abrir WordPress Playground</a><ul class="tasks" id="tasks"></ul><p class="hint" id="tmsg"></p></div></section>`;
+  $('main').innerHTML=html;
+  $('foot').innerHTML=cur<ALL.length?`<div><small>Siguiente</small><h3 style="margin-top:4px">Módulo ${cur+1}. ${ALL[cur]}</h3></div><span>${m.next}${M[cur+1]?` <a href="#modulo-${cur+1}">Ir al módulo ${cur+1} →</a>`:' Próximamente.'}</span>`:`<div><small>Fin del manual</small><h3 style="margin-top:4px">«Descubre Jerez» ya está en marcha</h3></div><span>Ya sabes administrar un WordPress de principio a fin. <a href="#modulo-1">Volver al módulo 1</a></span>`;
+  shot(0);renderSort();renderQuiz();renderTasks();progress();window.scrollTo(0,0);
+}
+function shot(i){
+  shotI=i;const s=M[cur].shots[i];
+  const order=s.zones.map((z,k)=>[k,z.w*z.h]).sort((a,b)=>b[1]-a[1]).map(a=>a[0]);
+  $('shot').innerHTML=`<img src="${s.img}" alt="${s.alt}" width="${s.w}" height="${s.h}">`+s.zones.map((z,k)=>`<button class="zone" data-z="${k}" aria-label="${z.t}" style="left:${z.x}%;top:${z.y}%;width:${z.w}%;height:${z.h}%;z-index:${order.indexOf(k)+1}"></button>`).join('')+s.zones.map((z,k)=>`<button class="mk" data-z="${k}" aria-label="${k+1}. ${z.t}" style="left:${z.mx}%;top:${z.my}%">${k+1}</button>`).join('');
+  $('chips').innerHTML=s.zones.map((z,k)=>`<button type="button" data-z="${k}">${k+1}. ${z.t}</button>`).join('');
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',+b.dataset.tab===i));
+  pick(0);
+}
+function pick(k){
+  const s=M[cur].shots[shotI],z=s.zones[k];seen.add(zid(shotI,k));
+  $('fnum').textContent=`${s.label} · zona ${k+1} de ${s.zones.length}`;$('ftit').textContent=z.t;$('ftxt').textContent=z.d;$('ftip').textContent=z.tip;
+  document.querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('on',+b.dataset.z===k));
+  const tot=M[cur].shots.reduce((a,s)=>a+s.zones.length,0);
+  $('seen').textContent=seen.size===tot?'Has visto todas las zonas.':`Zonas vistas: ${seen.size} de ${tot}`;progress();
+}
+function renderSort(){
+  const S=M[cur].sort;if(!S)return;const lab=v=>S.opts.find(o=>o[0]===v)[1];
+  $('sort').innerHTML=S.items.map((x,i)=>{const r=sorted[i];const st=r===undefined?'':r===x.a?'ok':'ko';
+   return `<div class="it ${st}"><span class="tt">${x.t}</span><span class="bb">${r===undefined?S.opts.map(o=>`<button type="button" data-s="${i}" data-v="${o[0]}">${o[1]}</button>`).join(''):''}</span>${r!==undefined?`<span class="why"><b class="${st}">${st==='ok'?'Bien:':'Ojo:'}</b> ${lab(x.a)}. ${x.w}</span>`:''}</div>`}).join('');
+  const n=Object.keys(sorted).length,ok=S.items.filter((x,i)=>sorted[i]===x.a).length;
+  $('smsg2').textContent=n<S.items.length?`Respondidos: ${n} de ${S.items.length}`:`Has acertado ${ok} de ${S.items.length}.`;
+}
+function renderQuiz(){
+  const Q=M[cur].quiz;
+  $('quiz').innerHTML=Q.map((q,i)=>{const ord=q.o.map((_,j)=>j).sort(()=>Math.random()-.5);return `<div class="q"><p>${i+1}. ${q.p}</p><div class="opts">${ord.map(j=>`<button type="button" data-q="${i}" data-o="${j}">${q.o[j]}</button>`).join('')}</div><div class="fb" id="fb${i}"></div></div>`}).join('');score();
+}
+function score(){
+  const Q=M[cur].quiz,n=Object.keys(ans).length,ok=Object.values(ans).filter(Boolean).length;
+  $('score').textContent=`${ok} / ${Q.length}`;
+  $('smsg').textContent=n<Q.length?`Te quedan ${Q.length-n} por responder.`:ok===Q.length?'¡Perfecto! Dominas este módulo.':ok>=3?'Bien. Repasa en el explorador las que fallaste.':'Vuelve a mirar el explorador y repite.';
+}
+function renderTasks(){
+  const T=M[cur].tasks;
+  $('tasks').innerHTML=T.map((t,i)=>`<li class="${done.has(i)?'done':''}"><input type="checkbox" id="t${i}" data-t="${i}" ${done.has(i)?'checked':''}><label for="t${i}">${t}</label></li>`).join('');
+  $('tmsg').textContent=done.size===T.length?'¡Práctica completada!':`Tareas hechas: ${done.size} de ${T.length}`;
+}
+function progress(){
+  const m=M[cur],tot=m.shots.reduce((a,s)=>a+s.zones.length,0);
+  const parts=[seen.size/tot,Object.keys(ans).length/m.quiz.length,done.size/m.tasks.length];
+  if(m.sort)parts.push(Object.keys(sorted).length/m.sort.items.length);
+  const p=Math.round(100*parts.reduce((a,b)=>a+b,0)/parts.length);
+  $('pbar').style.width=p+'%';$('plbl').textContent=`Progreso del módulo ${cur}: ${p} %`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab]');if(t)return shot(+t.dataset.tab);
+  const z=e.target.closest('[data-z]');if(z)return pick(+z.dataset.z);
+  const s=e.target.closest('[data-s]');if(s){sorted[+s.dataset.s]=s.dataset.v;renderSort();return progress()}
+  const b=e.target.closest('button[data-q]');
+  if(b){const Q=M[cur].quiz,i=+b.dataset.q,j=+b.dataset.o;if(i in ans)return;ans[i]=j===Q[i].c;
+    b.parentElement.querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.o===Q[i].c)x.classList.add('ok')});
+    if(!ans[i])b.classList.add('ko');
+    $('fb'+i).innerHTML=`<b class="${ans[i]?'ok':'ko'}">${ans[i]?'¡Correcto!':'No exactamente.'}</b> ${Q[i].f}`;score();return progress()}
+  if(e.target.id==='reset'){ans={};renderQuiz();progress()}
+});
+document.addEventListener('change',e=>{if(e.target.dataset.t===undefined)return;const i=+e.target.dataset.t;e.target.checked?done.add(i):done.delete(i);store.set('wp-m'+cur+'-tasks',[...done]);renderTasks();progress()});
+window.addEventListener('hashchange',view);
+view();
+}
+</script>
+</body>
+</html>
