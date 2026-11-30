@@ -28,7 +28,7 @@ Dos días después precisó: tiene información concreta de que pronto se public
 
 **3. Lo que dicen las instituciones**
 
-El gobernador del Banco de Inglaterra, Andrew Bailey, dijo al Financial Times, según recogen varios medios, que los desarrolladores hacen bien en ser cautos antes de publicar sus últimos modelos, y no contestó ni sí ni no a si alguno puede romper el cifrado. Ojo con algunos titulares: en los pasajes comprobados del informe oficial del banco (26 de noviembre), la amenaza a la criptografía se atribuye a la **computación cuántica**, no a la IA. Es un informe enorme y no se ha podido revisar entero, pero ahí no aparece que ninguna IA haya roto nada.
+El gobernador del Banco de Inglaterra, Andrew Bailey, ve bien la cautela de los laboratorios, sin confirmar ni descartar que algún modelo pueda romper el cifrado, según medios que citan al Financial Times. Ojo con los titulares: en los pasajes comprobados de su informe oficial (no se revisó entero), la amenaza al cifrado se atribuye a la **computación cuántica**, no a la IA.
 
 **No es lo mismo encontrar fallos que romper el cifrado**
 
