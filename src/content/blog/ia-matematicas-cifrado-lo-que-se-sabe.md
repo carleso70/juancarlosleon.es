@@ -1,7 +1,7 @@
 ---
-title: 'La IA está resolviendo problemas matemáticos históricos. ¿Debe preocuparte tu contraseña?'
-draft: true
-description: 'Hay rumores de una bomba sobre criptografía en los laboratorios de IA. Lo que está comprobado, lo que está pendiente y lo que, de momento, es solo rumor.'
+title: La IA está resolviendo problemas matemáticos históricos. ¿Debe preocuparte tu contraseña?
+draft: false
+description: Hay rumores de una bomba sobre criptografía en los laboratorios de IA. Lo que está comprobado, lo que está pendiente y lo que, de momento, es solo rumor. Calma.
 pubDate: 2026-11-30
 updatedDate: ''
 heroImage: ../../assets/og-ia-matematicas-cifrado.png
@@ -11,12 +11,12 @@ urlFuente: https://scottaaronson.blog/?p=10387
 
 En agosto contaba que [Astra, de OpenAI, había resuelto o avanzado problemas matemáticos abiertos durante décadas](/blog/openai-astra-matematicas). Noviembre ha subido la apuesta, y The Guardian ya se pregunta si la IA podría romper el cifrado, las matemáticas que protegen tu banco, tus mensajes y los secretos de los gobiernos.
 
-Antes de asustarse, conviene separar tres cajones. Y aviso: esta historia se mueve deprisa y puede haber cambiado cuando leas esto.
+Antes de asustarse, conviene separar tres aspectos. Y aviso: como siempre, esta historia se mueve deprisa y puede haber cambiado cuando leas esto. O cuando yo termine de redactarlo.
 
 **1. Lo anunciado y comprobado por máquina**
 
 - **La hipótesis de Riemann.** El matemático Levent Alpöge anunció el 20 de noviembre una demostración hallada con Claude. Según las fuentes consultadas, los responsables de **Lean** (un lenguaje que revisa demostraciones paso a paso) la han certificado en su versión clásica. No he encontrado todavía una valoración de consenso de la comunidad matemática.
-- **VP≠VNP.** Anthropic y OpenAI publicaron el 23 de noviembre sendas demostraciones de esta conjetura, planteada en los años 70, con certificado en Lean. El informático teórico Scott Aaronson les da mucha credibilidad. Otras fuentes recuerdan que falta que matemáticos independientes confirmen que prueban exactamente la conjetura tal como se formuló.
+- **VP≠VNP.** Anthropic y OpenAI publicaron el 23 de noviembre sendas demostraciones de esta conjetura, planteada en los años 70, con certificado en Lean. El informático teórico Scott Aaronson les da mucha credibilidad. Otras fuentes recuerdan que falta aún que matemáticos independientes confirmen que prueban exactamente la conjetura tal como se formuló.
 
 Y lo importante: ninguna de las dos rompe tu cifrado. El propio Aaronson escribió que probablemente ni Riemann ni VP≠VNP tengan **implicaciones directas en tu vida diaria**.
 
@@ -38,7 +38,7 @@ El escenario extremo que plantea el periódico es que alguien lea de golpe trans
 
 **¿Y tu contraseña?**
 
-Con lo publicado hoy, no hay motivo demostrado para cambiar nada por esta noticia. Lo sensato sigue siendo lo de siempre: contraseñas distintas, un gestor y verificación en dos pasos. Y atentos a lo que salga: un grupo de 21 expertos en criptografía ha anunciado un comunicado aún sin publicar, sin decir si va de IA. Cuando alguien enseñe la demostración, hablamos. Hasta entonces, nadie ha demostrado que el cifrado haya caído. Lo único que se ha disparado, de momento, es el volumen de los rumores.
+Con lo publicado hoy, no hay motivo demostrado para cambiar nada por esta noticia. Lo sensato sigue siendo lo de siempre: contraseñas distintas (a ver quién es el guapo que aplica esto...), un gestor y verificación en dos pasos. Y atentos a lo que salga: un grupo de 21 expertos en criptografía ha anunciado un comunicado aún sin publicar, sin decir si va de IA. Cuando alguien enseñe la demostración, hablamos. Hasta entonces, nadie ha demostrado que el cifrado haya caído. Lo único que se ha disparado, de momento, es el volumen de los rumores.
 
 Fuentes:
 
