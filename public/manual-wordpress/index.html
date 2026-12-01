@@ -395,20 +395,22 @@ const M={
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const $=id=>document.getElementById(id);
 const REQ={quiz:3,prog:70};
-let cur,shotI,seen,ans,sorted,done,best;
+let cur,shotI,seen,ans,sorted,done,best,won;
 let REV=!!store.get('wp-rev',0);
-if(location.hash==='#revision'||/revision/.test(location.search)){REV=true;store.set('wp-rev',1);if(location.hash==='#revision')history.replaceState(null,'','#modulo-1')}
+function checkRev(){if(location.hash==='#revision'||/revision/.test(location.search)){REV=true;store.set('wp-rev',1);if(location.hash==='#revision')history.replaceState(null,'','#modulo-1')}}
+checkRev();
 function zid(s,z){return s+'-'+z}
 const LOCK='<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" style="margin-right:5px"><rect x="3" y="7" width="10" height="8" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-function load(n){const st=store.get('wp-st-'+n,{});return{seen:new Set(st.seen||[]),ans:st.ans||{},sorted:st.sorted||{},best:st.best||0,done:new Set(store.get('wp-m'+n+'-tasks',[]))}}
-function save(){store.set('wp-st-'+cur,{seen:[...seen],ans,sorted,best})}
+function load(n){const st=store.get('wp-st-'+n,{});return{seen:new Set(st.seen||[]),ans:st.ans||{},sorted:st.sorted||{},best:st.best||0,won:!!st.won,done:new Set(store.get('wp-m'+n+'-tasks',[]))}}
+function save(){store.set('wp-st-'+cur,{seen:[...seen],ans,sorted,best,won})}
 function calc(n,st){const m=M[n],tot=m.shots.reduce((a,s)=>a+s.zones.length,0);
   const parts=[st.seen.size/tot,Object.keys(st.ans).length/m.quiz.length,st.done.size/m.tasks.length];
   if(m.sort)parts.push(Object.keys(st.sorted).length/m.sort.items.length);
   const ok=Object.values(st.ans).filter(Boolean).length;
-  return{p:Math.round(100*parts.reduce((a,b)=>a+b,0)/parts.length),best:Math.max(st.best,ok)}}
-function stats(n){return n===cur?calc(n,{seen,ans,sorted,best,done}):calc(n,load(n))}
-function passed(n){const x=stats(n);return x.best>=REQ.quiz&&x.p>=REQ.prog}
+  const p=Math.round(100*parts.reduce((a,b)=>a+b,0)/parts.length),top=Math.max(st.best,ok);
+  return{p,best:top,won:!!st.won||(top>=REQ.quiz&&p>=REQ.prog)}}
+function stats(n){return n===cur?calc(n,{seen,ans,sorted,best,won,done}):calc(n,load(n))}
+function passed(n){return stats(n).won}
 function unlocked(n){return REV||n===1||(unlocked(n-1)&&passed(n-1))}
 function renderNav(){
   $('mods').innerHTML=ALL.map((n,i)=>{const k=i+1;return unlocked(k)?`<a href="#modulo-${k}" class="${k===cur?'on':''}">${k} · ${n}</a>`:`<span title="Completa el módulo ${k-1} para desbloquearlo">${LOCK}${k} · ${n}</span>`}).join('');
@@ -416,7 +418,7 @@ function renderNav(){
 }
 function view(){
   const h=location.hash.match(/^#modulo-(\d)$/);cur=h&&M[h[1]]?+h[1]:1;
-  const m=M[cur];shotI=0;({seen,ans,sorted,best,done}=load(cur));
+  const m=M[cur];shotI=0;({seen,ans,sorted,best,won,done}=load(cur));
   $('htitle').textContent=m.title;$('hlead').textContent=m.lead;document.title='WordPress: '+ALL[cur-1].toLowerCase();
   renderNav();
   if(!unlocked(cur)){
@@ -449,7 +451,7 @@ function renderReq(){
   const x=stats(cur),ok=passed(cur),last=cur===ALL.length;
   const goal=last?'completar el manual':`desbloquear el módulo ${cur+1}`;
   $('req').innerHTML=`<h3>${ok?(last?'¡Manual completado!':`Módulo ${cur+1} desbloqueado`):`Para ${goal}`}</h3>
-   <ul class="req"><li class="${x.best>=REQ.quiz?'ok':''}">Acertar al menos ${REQ.quiz} de ${M[cur].quiz.length} preguntas del quiz (tu mejor nota: ${x.best})</li><li class="${x.p>=REQ.prog?'ok':''}">Llegar al ${REQ.prog} % de progreso del módulo (llevas un ${x.p} %)</li></ul>
+   <ul class="req"><li class="${ok||x.best>=REQ.quiz?'ok':''}">Acertar al menos ${REQ.quiz} de ${M[cur].quiz.length} preguntas del quiz (tu mejor nota: ${x.best})</li><li class="${ok||x.p>=REQ.prog?'ok':''}">Llegar al ${REQ.prog} % de progreso del módulo (llevas un ${x.p} %)</li></ul>
    ${ok&&!last?`<a class="btn" href="#modulo-${cur+1}">Ir al módulo ${cur+1} →</a>`:''}`;
 }
 function shot(i){
@@ -490,7 +492,7 @@ function renderTasks(){
   $('tmsg').textContent=done.size===T.length?'¡Práctica completada!':`Tareas hechas: ${done.size} de ${T.length}`;
 }
 function progress(){
-  const x=stats(cur);best=x.best;save();
+  const x=stats(cur);best=x.best;won=x.won;save();
   $('pbar').style.width=x.p+'%';$('plbl').textContent=`Progreso del módulo ${cur}: ${x.p} %`;
   renderNav();renderReq();renderFoot();
 }
@@ -507,7 +509,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='reset'){ans={};renderQuiz();progress()}
 });
 document.addEventListener('change',e=>{if(e.target.dataset.t===undefined)return;const i=+e.target.dataset.t;e.target.checked?done.add(i):done.delete(i);store.set('wp-m'+cur+'-tasks',[...done]);renderTasks();progress()});
-window.addEventListener('hashchange',view);
+window.addEventListener('hashchange',()=>{if(location.hash==='#revision')checkRev();view()});
 view();
 }
 </script>
