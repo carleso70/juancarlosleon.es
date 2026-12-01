@@ -1,16 +1,16 @@
 ---
-title: 'Grababa sus citas en secreto y se las pasaba a Claude para ligar mejor'
-draft: true
-description: 'Móvil boca abajo, una app que transcribe y un "informe poscita" hecho por IA. En Nueva York era legal. Sus citas no lo sabían. ¿Y si pasara en España?'
-pubDate: 2026-11-30
+title: Grababa sus citas en secreto y se las pasaba a Claude para ligar mejor
+draft: false
+description: Móvil boca abajo, una app que transcribe y un "informe poscita" hecho por IA. En Nueva York era legal. Sus citas no lo sabían. ¿Y si pasara en España?
+pubDate: 2026-12-01
 fuente: TechCrunch (a partir del New York Times)
 urlFuente: https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/
 heroImage: ../../assets/og-grabar-citas-ia.png
 ---
 
-Kyle es un neoyorquino de veintitantos años del que el New York Times solo publica el segundo nombre. Quería ligar mejor, y como tantos, le pidió ayuda a la IA. Primero para retocar las fotos de Hinge, a las que atribuye muchos de sus *matches*. El problema llegaba después: una o dos citas y silencio. Así que decidió investigar qué hacía mal.
+Kyle es lo peor, empecemos por ahí. Es un neoyorquino de veintitantos años del que el New York Times solo publica el segundo nombre. Quería ligar mejor, y como tantos, le pidió ayuda a la IA. Primero para retocar las fotos de Hinge, a las que atribuye muchos de sus _matches_. El problema llegaba después: una o dos citas y silencio. Así que decidió investigar qué hacía mal.
 
-Su método: **dejar el móvil boca abajo sobre la mesa**, grabar la cita sin avisar con Granola, una app de transcripción, y subir el texto a Claude para pedirle un "informe de inteligencia poscita". Como si en vez de una cena fuera una misión del CNI.
+Su método: **dejar el móvil boca abajo sobre la mesa**, grabar la cita sin avisar con Granola, una app de transcripción, y subir el texto a Claude para pedirle un "informe de inteligencia poscita". Lo peor.
 
 **El consejo estrella**
 
