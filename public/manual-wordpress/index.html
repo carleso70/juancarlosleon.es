@@ -95,6 +95,15 @@ table.cmp{width:100%;border-collapse:collapse;margin-top:8px;background:var(--bg
 .tasks input{width:22px;height:22px;margin-top:3px;accent-color:var(--vino);flex:none}
 .tasks label{cursor:pointer}
 .tasks li.done label{color:var(--soft);text-decoration:line-through}
+nav.mods span{display:inline-flex;align-items:center}
+.rev{margin:10px 0 0;font-size:14px;color:#f3cf86}.rev:empty{display:none}.rev button{font:600 14px Figtree,sans-serif;background:none;border:1px solid #f3cf86;color:#fff;border-radius:8px;padding:4px 10px;margin-left:6px;cursor:pointer;min-height:32px}
+.reqbox{border:2px solid var(--albero);border-radius:14px;padding:22px 24px;background:var(--card)}
+.reqbox h3{margin-bottom:8px}
+ul.req{list-style:none;padding:0;margin:10px 0 16px}
+ul.req li{padding:6px 0 6px 30px;position:relative}
+ul.req li::before{content:"";position:absolute;left:0;top:9px;width:18px;height:18px;border-radius:50%;border:2px solid var(--soft)}
+ul.req li.ok{color:var(--ok)}ul.req li.ok::before{background:var(--ok);border-color:var(--ok)}
+ul.req li.ok::after{content:"";position:absolute;left:6px;top:12px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 footer{background:var(--vino);color:#f6e7df}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer small{color:#f3cf86}footer a{color:#fff}
@@ -112,6 +121,7 @@ footer small{color:#f3cf86}footer a{color:#fff}
   <nav class="mods" id="mods" aria-label="Módulos del manual"></nav>
   <div class="bar" aria-hidden="true"><i id="pbar"></i></div>
   <div class="barlbl" id="plbl"></div>
+  <p class="rev" id="rev"></p>
 </div></div></header>
 <main id="main"></main>
 <footer><div class="band"><div class="wrap" id="foot"></div></div></footer>
@@ -384,13 +394,38 @@ const M={
 };
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const $=id=>document.getElementById(id);
-let cur,shotI,seen,ans,sorted,done;
+const REQ={quiz:3,prog:70};
+let cur,shotI,seen,ans,sorted,done,best;
+let REV=!!store.get('wp-rev',0);
+if(location.hash==='#revision'||/revision/.test(location.search)){REV=true;store.set('wp-rev',1);if(location.hash==='#revision')history.replaceState(null,'','#modulo-1')}
 function zid(s,z){return s+'-'+z}
+const LOCK='<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" style="margin-right:5px"><rect x="3" y="7" width="10" height="8" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+function load(n){const st=store.get('wp-st-'+n,{});return{seen:new Set(st.seen||[]),ans:st.ans||{},sorted:st.sorted||{},best:st.best||0,done:new Set(store.get('wp-m'+n+'-tasks',[]))}}
+function save(){store.set('wp-st-'+cur,{seen:[...seen],ans,sorted,best})}
+function calc(n,st){const m=M[n],tot=m.shots.reduce((a,s)=>a+s.zones.length,0);
+  const parts=[st.seen.size/tot,Object.keys(st.ans).length/m.quiz.length,st.done.size/m.tasks.length];
+  if(m.sort)parts.push(Object.keys(st.sorted).length/m.sort.items.length);
+  const ok=Object.values(st.ans).filter(Boolean).length;
+  return{p:Math.round(100*parts.reduce((a,b)=>a+b,0)/parts.length),best:Math.max(st.best,ok)}}
+function stats(n){return n===cur?calc(n,{seen,ans,sorted,best,done}):calc(n,load(n))}
+function passed(n){const x=stats(n);return x.best>=REQ.quiz&&x.p>=REQ.prog}
+function unlocked(n){return REV||n===1||(unlocked(n-1)&&passed(n-1))}
+function renderNav(){
+  $('mods').innerHTML=ALL.map((n,i)=>{const k=i+1;return unlocked(k)?`<a href="#modulo-${k}" class="${k===cur?'on':''}">${k} · ${n}</a>`:`<span title="Completa el módulo ${k-1} para desbloquearlo">${LOCK}${k} · ${n}</span>`}).join('');
+  $('rev').innerHTML=REV?`Modo revisión: todos los módulos están desbloqueados. <button type="button" id="norev">Salir del modo revisión</button>`:'';
+}
 function view(){
   const h=location.hash.match(/^#modulo-(\d)$/);cur=h&&M[h[1]]?+h[1]:1;
-  const m=M[cur];shotI=0;seen=new Set();ans={};sorted={};done=new Set(store.get('wp-m'+cur+'-tasks',[]));
+  const m=M[cur];shotI=0;({seen,ans,sorted,best,done}=load(cur));
   $('htitle').textContent=m.title;$('hlead').textContent=m.lead;document.title='WordPress: '+ALL[cur-1].toLowerCase();
-  $('mods').innerHTML=ALL.map((n,i)=>M[i+1]?`<a href="#modulo-${i+1}" class="${i+1===cur?'on':''}">${i+1} · ${n}</a>`:`<span title="Próximamente">${i+1} · ${n}</span>`).join('');
+  renderNav();
+  if(!unlocked(cur)){
+    let k=cur-1;while(k>1&&!unlocked(k))k--;const x=stats(k);
+    $('main').innerHTML=`<section class="band"><div class="wrap narrow"><h2>${LOCK.replace('width="12" height="12"','width="26" height="26"')}Módulo bloqueado</h2><p>Para abrir este módulo, primero tienes que completar el <strong>módulo ${k}. ${ALL[k-1]}</strong>.</p>
+     <ul class="req"><li class="${x.best>=REQ.quiz?'ok':''}">Acertar al menos ${REQ.quiz} preguntas del quiz (tu mejor nota: ${x.best} / ${M[k].quiz.length})</li><li class="${x.p>=REQ.prog?'ok':''}">Llegar al ${REQ.prog} % de progreso (llevas un ${x.p} %)</li></ul>
+     <a class="btn" href="#modulo-${k}">Ir al módulo ${k}</a></div></section>`;
+    $('foot').innerHTML='';$('pbar').style.width='0';$('plbl').textContent='Módulo bloqueado';window.scrollTo(0,0);return;
+  }
   let html=`<section class="band"><div class="wrap"><h2>Explora el panel</h2><p class="sub">${m.intro}</p>
    ${m.shots.length>1?`<div class="tabs" id="tabs">${m.shots.map((s,i)=>`<button type="button" data-tab="${i}">${s.label}</button>`).join('')}</div>`:''}
    <div class="explore"><div class="shot" id="shot"></div><aside class="ficha" aria-live="polite"><div class="num" id="fnum"></div><h3 id="ftit"></h3><p id="ftxt"></p><p class="tip" id="ftip"></p><div class="chips" id="chips"></div><p class="hint" id="seen"></p></aside></div></div></section>`;
@@ -401,10 +436,21 @@ function view(){
    ${m.sort?`<h3 style="margin-top:32px">${m.sort.h}</h3>${m.sort.sub?`<p class="sub">${m.sort.sub}</p>`:''}<div class="sort" id="sort"></div><p class="hint" id="smsg2"></p>`:''}</div></section>`;
   html+=`<section class="band"><div class="wrap narrow"><h2>Comprueba lo que sabes</h2><p class="sub">${m.quiz.length} preguntas. Verás la respuesta correcta al momento.</p><div id="quiz"></div>
    <div class="score"><strong id="score"></strong><span id="smsg"></span><button class="btn ghost" id="reset" type="button">Repetir</button></div></div></section>
-   <section class="band alt"><div class="wrap narrow"><h2>Ahora tú: práctica en WordPress Playground</h2><p>Playground es un WordPress completo que funciona en el navegador: no hay que instalar nada ni crear cuenta. Ábrelo en otra pestaña y marca cada tarea al terminarla.</p><a class="btn" href="https://playground.wordpress.net/">Abrir WordPress Playground</a><ul class="tasks" id="tasks"></ul><p class="hint" id="tmsg"></p></div></section>`;
+   <section class="band alt"><div class="wrap narrow"><h2>Ahora tú: práctica en WordPress Playground</h2><p>Playground es un WordPress completo que funciona en el navegador: no hay que instalar nada ni crear cuenta. Ábrelo en otra pestaña y marca cada tarea al terminarla.</p><a class="btn" href="https://playground.wordpress.net/">Abrir WordPress Playground</a><ul class="tasks" id="tasks"></ul><p class="hint" id="tmsg"></p></div></section>
+   <section class="band"><div class="wrap narrow"><div class="reqbox" id="req"></div></div></section>`;
   $('main').innerHTML=html;
-  $('foot').innerHTML=cur<ALL.length?`<div><small>Siguiente</small><h3 style="margin-top:4px">Módulo ${cur+1}. ${ALL[cur]}</h3></div><span>${m.next}${M[cur+1]?` <a href="#modulo-${cur+1}">Ir al módulo ${cur+1} →</a>`:' Próximamente.'}</span>`:`<div><small>Fin del manual</small><h3 style="margin-top:4px">«Descubre Jerez» ya está en marcha</h3></div><span>Ya sabes administrar un WordPress de principio a fin. <a href="#modulo-1">Volver al módulo 1</a></span>`;
   shot(0);renderSort();renderQuiz();renderTasks();progress();window.scrollTo(0,0);
+}
+function renderFoot(){
+  const m=M[cur];
+  $('foot').innerHTML=cur<ALL.length?`<div><small>Siguiente</small><h3 style="margin-top:4px">Módulo ${cur+1}. ${ALL[cur]}</h3></div><span>${m.next} ${unlocked(cur+1)?`<a href="#modulo-${cur+1}">Ir al módulo ${cur+1} →</a>`:'Se desbloquea al completar este módulo.'}</span>`:`<div><small>Fin del manual</small><h3 style="margin-top:4px">«Descubre Jerez» ya está en marcha</h3></div><span>Ya sabes administrar un WordPress de principio a fin. <a href="#modulo-1">Volver al módulo 1</a></span>`;
+}
+function renderReq(){
+  const x=stats(cur),ok=passed(cur),last=cur===ALL.length;
+  const goal=last?'completar el manual':`desbloquear el módulo ${cur+1}`;
+  $('req').innerHTML=`<h3>${ok?(last?'¡Manual completado!':`Módulo ${cur+1} desbloqueado`):`Para ${goal}`}</h3>
+   <ul class="req"><li class="${x.best>=REQ.quiz?'ok':''}">Acertar al menos ${REQ.quiz} de ${M[cur].quiz.length} preguntas del quiz (tu mejor nota: ${x.best})</li><li class="${x.p>=REQ.prog?'ok':''}">Llegar al ${REQ.prog} % de progreso del módulo (llevas un ${x.p} %)</li></ul>
+   ${ok&&!last?`<a class="btn" href="#modulo-${cur+1}">Ir al módulo ${cur+1} →</a>`:''}`;
 }
 function shot(i){
   shotI=i;const s=M[cur].shots[i];
@@ -430,12 +476,13 @@ function renderSort(){
 }
 function renderQuiz(){
   const Q=M[cur].quiz;
-  $('quiz').innerHTML=Q.map((q,i)=>{const ord=q.o.map((_,j)=>j).sort(()=>Math.random()-.5);return `<div class="q"><p>${i+1}. ${q.p}</p><div class="opts">${ord.map(j=>`<button type="button" data-q="${i}" data-o="${j}">${q.o[j]}</button>`).join('')}</div><div class="fb" id="fb${i}"></div></div>`}).join('');score();
+  $('quiz').innerHTML=Q.map((q,i)=>{const ord=q.o.map((_,j)=>j).sort(()=>Math.random()-.5);const done=i in ans;
+   return `<div class="q"><p>${i+1}. ${q.p}</p><div class="opts">${ord.map(j=>`<button type="button" data-q="${i}" data-o="${j}" ${done?'disabled':''} class="${done&&j===q.c?'ok':''}">${q.o[j]}</button>`).join('')}</div><div class="fb" id="fb${i}">${done?`<b class="${ans[i]?'ok':'ko'}">${ans[i]?'¡Correcto!':'No exactamente.'}</b> ${q.f}`:''}</div></div>`}).join('');score();
 }
 function score(){
   const Q=M[cur].quiz,n=Object.keys(ans).length,ok=Object.values(ans).filter(Boolean).length;
   $('score').textContent=`${ok} / ${Q.length}`;
-  $('smsg').textContent=n<Q.length?`Te quedan ${Q.length-n} por responder.`:ok===Q.length?'¡Perfecto! Dominas este módulo.':ok>=3?'Bien. Repasa en el explorador las que fallaste.':'Vuelve a mirar el explorador y repite.';
+  $('smsg').textContent=n<Q.length?`Te quedan ${Q.length-n} por responder.`:ok===Q.length?'¡Perfecto! Dominas este módulo.':ok>=REQ.quiz?'Aprobado. Repasa en el explorador las que fallaste.':`Necesitas al menos ${REQ.quiz} aciertos. Repasa el explorador y pulsa «Repetir».`;
 }
 function renderTasks(){
   const T=M[cur].tasks;
@@ -443,13 +490,12 @@ function renderTasks(){
   $('tmsg').textContent=done.size===T.length?'¡Práctica completada!':`Tareas hechas: ${done.size} de ${T.length}`;
 }
 function progress(){
-  const m=M[cur],tot=m.shots.reduce((a,s)=>a+s.zones.length,0);
-  const parts=[seen.size/tot,Object.keys(ans).length/m.quiz.length,done.size/m.tasks.length];
-  if(m.sort)parts.push(Object.keys(sorted).length/m.sort.items.length);
-  const p=Math.round(100*parts.reduce((a,b)=>a+b,0)/parts.length);
-  $('pbar').style.width=p+'%';$('plbl').textContent=`Progreso del módulo ${cur}: ${p} %`;
+  const x=stats(cur);best=x.best;save();
+  $('pbar').style.width=x.p+'%';$('plbl').textContent=`Progreso del módulo ${cur}: ${x.p} %`;
+  renderNav();renderReq();renderFoot();
 }
 document.addEventListener('click',e=>{
+  if(e.target.id==='norev'){REV=false;store.set('wp-rev',0);return view()}
   const t=e.target.closest('[data-tab]');if(t)return shot(+t.dataset.tab);
   const z=e.target.closest('[data-z]');if(z)return pick(+z.dataset.z);
   const s=e.target.closest('[data-s]');if(s){sorted[+s.dataset.s]=s.dataset.v;renderSort();return progress()}
