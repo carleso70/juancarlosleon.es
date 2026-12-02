@@ -62,6 +62,7 @@ nav.mods a.on{background:var(--albero);border-color:var(--albero);color:#2a1a08;
 .alt{background:var(--card);border-block:1px solid var(--line)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
 .video{aspect-ratio:16/9;border-radius:12px;background:var(--vino);color:#fff;display:grid;place-items:center;text-align:center;padding:20px;position:relative;overflow:hidden}
+.vframe{position:relative;width:100%;aspect-ratio:470/404;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 10px 30px #0000002a}.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video>svg{position:absolute;inset:0;width:100%;height:100%;opacity:.18}
 .video div{position:relative}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:10px;background:var(--albero);color:#2a1a08;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
@@ -395,6 +396,8 @@ const M={
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const $=id=>document.getElementById(id);
 const REQ={quiz:3,prog:70};
+const VID='https://edpuzzle.com/media/6b0f26396cd23e693ceda6d7';
+const EMBED=/(^|\.)juancarlosleon\.es$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 let cur,shotI,seen,ans,sorted,done,best,won;
 let REV=!!store.get('wp-rev',0);
 function checkRev(){if(location.hash==='#revision'||/revision/.test(location.search)){REV=true;store.set('wp-rev',1);if(location.hash==='#revision')history.replaceState(null,'','#modulo-1')}}
@@ -431,8 +434,8 @@ function view(){
   let html=`<section class="band"><div class="wrap"><h2>Explora el panel</h2><p class="sub">${m.intro}</p>
    ${m.shots.length>1?`<div class="tabs" id="tabs">${m.shots.map((s,i)=>`<button type="button" data-tab="${i}">${s.label}</button>`).join('')}</div>`:''}
    <div class="explore"><div class="shot" id="shot"></div><aside class="ficha" aria-live="polite"><div class="num" id="fnum"></div><h3 id="ftit"></h3><p id="ftxt"></p><p class="tip" id="ftip"></p><div class="chips" id="chips"></div><p class="hint" id="seen"></p></aside></div></div></section>`;
-  if(m.video)html+=`<section class="band alt"><div class="wrap two"><div><h2>Vídeo interactivo</h2><p>Cuatro minutos recorriendo el escritorio. El vídeo se detiene para hacerte preguntas: no podrás avanzar sin responderlas.</p><ul class="pts"><li>Cómo entrar en el panel</li><li>Las cuatro zonas del escritorio</li><li>Para qué sirve cada opción del menú</li><li>Dónde se cambia el título del sitio</li></ul><a class="btn" href="https://edpuzzle.com">Ver el vídeo en EdPuzzle</a></div>
-   <div class="video" role="img" aria-label="Vídeo del módulo 1"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="7" fill="#fff"/><rect y="7" width="16" height="83" fill="#fff"/><rect x="22" y="14" width="40" height="22" rx="2" fill="#fff"/><rect x="22" y="40" width="40" height="18" rx="2" fill="#fff"/><rect x="68" y="14" width="40" height="30" rx="2" fill="#fff"/><rect x="68" y="48" width="40" height="36" rx="2" fill="#fff"/></svg><div><svg viewBox="0 0 64 64" width="72" height="72"><circle cx="32" cy="32" r="30" fill="#d9a030"/><path d="M26 20v24l19-12z" fill="#2a1a08"/></svg><p style="margin:8px 0 0;font-weight:600">4 min · 4 preguntas</p></div></div></div></section>`;
+  if(m.video)html+=`<section class="band alt"><div class="wrap two"><div><h2>Vídeo interactivo</h2><p>Casi cuatro minutos recorriendo el escritorio. El vídeo se detiene en cuatro momentos para hacerte una pregunta.</p><ul class="pts"><li>Cómo entrar en el panel</li><li>Las cuatro zonas del escritorio</li><li>Para qué sirve cada opción del menú</li><li>Dónde se cambia el título del sitio</li></ul><a class="btn" href="${VID}">Ver el vídeo en EdPuzzle</a></div>
+   ${EMBED?`<div class="vframe"><iframe src="https://edpuzzle.com/embed/media/6b0f26396cd23e693ceda6d7" title="Vídeo interactivo del módulo 1" allowfullscreen allow="autoplay; fullscreen"></iframe></div>`:`<div class="video" role="img" aria-label="Vídeo del módulo 1"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="7" fill="#fff"/><rect y="7" width="16" height="83" fill="#fff"/><rect x="22" y="14" width="40" height="22" rx="2" fill="#fff"/><rect x="22" y="40" width="40" height="18" rx="2" fill="#fff"/><rect x="68" y="14" width="40" height="30" rx="2" fill="#fff"/><rect x="68" y="48" width="40" height="36" rx="2" fill="#fff"/></svg><div><svg viewBox="0 0 64 64" width="72" height="72"><circle cx="32" cy="32" r="30" fill="#d9a030"/><path d="M26 20v24l19-12z" fill="#2a1a08"/></svg><p style="margin:8px 0 0;font-weight:600">4 min · 4 preguntas</p></div></div>`}</div></section>`;
   if(m.compare||m.sort)html+=`<section class="band alt"><div class="wrap narrow">${m.compare?`<h2>${m.compare.h}</h2><p class="sub">${m.compare.sub}</p>
    <table class="cmp${m.compare.head.length===2?' c2':''}"><thead><tr>${m.compare.head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${m.compare.rows.map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map((c,j)=>`<td data-l="${m.compare.head[j+1]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}
    ${m.sort?`<h3 style="margin-top:32px">${m.sort.h}</h3>${m.sort.sub?`<p class="sub">${m.sort.sub}</p>`:''}<div class="sort" id="sort"></div><p class="hint" id="smsg2"></p>`:''}</div></section>`;
