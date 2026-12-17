@@ -1,7 +1,7 @@
 ---
 title: El kebab de la esquina ya anuncia la llegada de la IA
 draft: true
-description: Mismos carteles, mismas hamburguesas relucientes, mismas letras de pincel. Una crítica de The Guardian explica por qué todas las calles empiezan a parecerse.
+description: Los mismos carteles, las mismas hamburguesas relucientes, la misma tipografía. Una crítica de The Guardian explica por qué todas las calles empiezan a parecerse.
 pubDate: 2026-12-17
 fuente: The Guardian
 urlFuente: https://www.theguardian.com/artanddesign/ng-interactive/2026/dec/17/ai-tools-design-takeaways-fliers-posters-signs
